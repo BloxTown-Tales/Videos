@@ -1,0 +1,1828 @@
+{
+  "cast": {
+    "narrator": "red",
+    "milo": "milo",
+    "lunchlady": "lunchlady",
+    "principal": "principal",
+    "kid": "ben"
+  },
+  "beats": [
+    {
+      "text": "In this town, dropping your tray turns you into a pigeon forever.",
+      "set": "cafeteria",
+      "place": {
+        "principal": [
+          -3,
+          1,
+          -90
+        ]
+      },
+      "do": [
+        {
+          "who": "principal",
+          "do": "run",
+          "to": [
+            3,
+            1
+          ],
+          "at": "w0"
+        },
+        {
+          "who": "principal",
+          "do": "face",
+          "face": "shock",
+          "at": "w0"
+        },
+        {
+          "who": "principal",
+          "do": "turkey",
+          "id": "hook_bird",
+          "at": "w3"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "props": [
+        {
+          "prop": "tray",
+          "name": "tray",
+          "pos": [
+            -3.6,
+            1,
+            3.2
+          ],
+          "path": [
+            [
+              0,
+              -3.6,
+              1,
+              0,
+              3.2,
+              0
+            ],
+            [
+              "w2",
+              -3,
+              1,
+              35,
+              0.1,
+              70
+            ]
+          ]
+        }
+      ],
+      "turkeys": [
+        {
+          "id": "hook_bird",
+          "style": "pigeon",
+          "at": "principal",
+          "show": "w3",
+          "scale": 0.65,
+          "walk": [
+            [
+              "w4",
+              4,
+              1
+            ]
+          ],
+          "pecks": [
+            "w5"
+          ]
+        }
+      ],
+      "sfx": [
+        [
+          "boing",
+          "w2",
+          0.7
+        ]
+      ],
+      "shots": [
+        {
+          "on": [
+            "principal",
+            "prop:tray"
+          ],
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": 0,
+          "kick": "w2"
+        },
+        {
+          "on": {
+            "x": -1,
+            "y": 1,
+            "yaw": 0
+          },
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w3"
+        }
+      ]
+    },
+    {
+      "text": "Last week the principal dropped his tray and became a pigeon.",
+      "set": "cafeteria",
+      "place": {
+        "principal": [
+          0,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "principal",
+          "do": "turkey",
+          "id": "principal_bird",
+          "at": "w5"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "props": [
+        {
+          "prop": "tray",
+          "name": "tray",
+          "pos": [
+            -0.6,
+            1,
+            3.2
+          ],
+          "path": [
+            [
+              0,
+              -0.6,
+              1,
+              0,
+              3.2,
+              0
+            ],
+            [
+              "w4",
+              -0.6,
+              1,
+              20,
+              0.1,
+              70
+            ]
+          ]
+        }
+      ],
+      "turkeys": [
+        {
+          "id": "principal_bird",
+          "style": "pigeon",
+          "at": "principal",
+          "show": "w5",
+          "scale": 0.65,
+          "pecks": [
+            "w8"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Now he pecks crumbs off the cafeteria floor.",
+      "set": "cafeteria",
+      "place": {},
+      "do": [],
+      "life": [
+        0,
+        0
+      ],
+      "turkeys": [
+        {
+          "id": "floor_bird",
+          "style": "pigeon",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.65,
+          "pecks": [
+            "w1",
+            "w4"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "One kid dropped his cookie and nothing happened.",
+      "set": "cafeteria",
+      "place": {
+        "kid": [
+          0,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "kid",
+          "do": "face",
+          "face": "confused",
+          "at": "w4"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "props": [
+        {
+          "prop": "cookie",
+          "name": "cookies",
+          "pos": [
+            0.5,
+            1.4,
+            0.08
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Only trays count.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          -1,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "hold",
+          "item": "tray",
+          "at": "w0"
+        },
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "serious",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "shots": [
+        {
+          "on": "narrator",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": 0
+        }
+      ]
+    },
+    {
+      "text": "The lunch lady has never dropped hers.",
+      "set": "cafeteria",
+      "place": {
+        "lunchlady": [
+          1,
+          -2.8,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "lunchlady",
+          "do": "hold",
+          "item": "tray",
+          "at": "w0"
+        },
+        {
+          "who": "lunchlady",
+          "do": "face",
+          "face": "smug",
+          "at": "w4"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ]
+    },
+    {
+      "text": "I'm the clumsiest kid in school.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          -1,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "worried",
+          "at": "w0"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ]
+    },
+    {
+      "text": "I drop everything.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          -1,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "sad",
+          "at": "w0"
+        },
+        {
+          "who": "narrator",
+          "do": "wave",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ]
+    },
+    {
+      "text": "My fingers are butter.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          -1,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "confused",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ]
+    },
+    {
+      "text": "I once dropped a pizza box on my own shoe.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          -1,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "sad",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "props": [
+        {
+          "prop": "pizza_box",
+          "name": "pizza box",
+          "pos": [
+            -1.4,
+            1,
+            1.8
+          ],
+          "path": [
+            [
+              0,
+              -1.4,
+              1,
+              0,
+              1.8,
+              0
+            ],
+            [
+              "w5",
+              -1.4,
+              1,
+              25,
+              0.1,
+              25
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "So I hold my tray with both arms.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          -1,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "hold",
+          "item": "tray",
+          "at": "w0"
+        },
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "serious",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ]
+    },
+    {
+      "text": "My little brother Milo stands next to me.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          -2,
+          1,
+          0
+        ],
+        "milo": [
+          2,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "happy",
+          "at": "w3"
+        },
+        {
+          "who": "milo",
+          "do": "face",
+          "face": "happy",
+          "at": "w5"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "shots": [
+        {
+          "on": [
+            "narrator",
+            "milo"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": 0
+        }
+      ]
+    },
+    {
+      "text": "He's seven, and he's very careful.",
+      "set": "cafeteria",
+      "place": {
+        "milo": [
+          1,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "milo",
+          "do": "hold",
+          "item": "tray",
+          "at": "w0"
+        },
+        {
+          "who": "milo",
+          "do": "face",
+          "face": "happy",
+          "at": "w3"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ]
+    },
+    {
+      "text": "The lunch lady watches him.",
+      "set": "cafeteria",
+      "place": {
+        "lunchlady": [
+          -1,
+          -2.8,
+          0
+        ],
+        "milo": [
+          2,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "lunchlady",
+          "do": "point",
+          "xy": [
+            2,
+            1
+          ],
+          "at": "w3"
+        },
+        {
+          "who": "milo",
+          "do": "face",
+          "face": "worried",
+          "at": "w4"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "shots": [
+        {
+          "on": [
+            "lunchlady",
+            "milo"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": 0
+        }
+      ]
+    },
+    {
+      "text": "She wants another bird in her cafeteria.",
+      "set": "cafeteria",
+      "place": {
+        "lunchlady": [
+          -1,
+          -2.8,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "lunchlady",
+          "do": "face",
+          "face": "smug",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "turkeys": [
+        {
+          "id": "bait_bird",
+          "style": "pigeon",
+          "at": [
+            3,
+            1,
+            0
+          ],
+          "scale": 0.65
+        }
+      ]
+    },
+    {
+      "text": "She bangs the counter and grins at Milo.",
+      "set": "cafeteria",
+      "place": {
+        "lunchlady": [
+          -1,
+          -2.8,
+          0
+        ],
+        "milo": [
+          2,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "lunchlady",
+          "do": "face",
+          "face": "joy",
+          "at": "w0"
+        },
+        {
+          "who": "lunchlady",
+          "do": "wave",
+          "at": "w2"
+        },
+        {
+          "who": "milo",
+          "do": "face",
+          "face": "worried",
+          "at": "w7"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "sfx": [
+        [
+          "punch_light",
+          "w3",
+          0.5
+        ]
+      ]
+    },
+    {
+      "text": "Here's the thing nobody tells you.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          -1,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "point",
+          "xy": [
+            0,
+            8
+          ],
+          "at": "w3"
+        },
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "serious",
+          "at": "w0"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ]
+    },
+    {
+      "text": "A tray only counts as dropped if it hits the floor.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          -1,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "hold",
+          "item": "tray",
+          "at": "w0"
+        },
+        {
+          "who": "narrator",
+          "do": "point",
+          "xy": [
+            -1,
+            -2
+          ],
+          "at": "w7"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ]
+    },
+    {
+      "text": "Catch it first, and it never dropped at all.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          -1,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "hold",
+          "item": "tray",
+          "at": "w0"
+        },
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "happy",
+          "at": "w0"
+        },
+        {
+          "who": "narrator",
+          "do": "jump",
+          "at": "w1"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "shots": [
+        {
+          "on": "narrator",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": 0
+        }
+      ]
+    },
+    {
+      "text": "Last year a kid caught his tray with his face.",
+      "set": "cafeteria",
+      "place": {
+        "kid": [
+          0,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "kid",
+          "do": "face",
+          "face": "shock",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "props": [
+        {
+          "prop": "tray",
+          "name": "tray",
+          "pos": [
+            0,
+            1,
+            4
+          ],
+          "path": [
+            [
+              0,
+              0,
+              1,
+              0,
+              4,
+              0
+            ],
+            [
+              "w3",
+              0,
+              1,
+              15,
+              3.2,
+              20
+            ],
+            [
+              "w5",
+              0,
+              1,
+              -10,
+              3,
+              -20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "He stayed human.",
+      "set": "cafeteria",
+      "place": {
+        "kid": [
+          0,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "kid",
+          "do": "face",
+          "face": "happy",
+          "at": "w0"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ]
+    },
+    {
+      "text": "He just got a flat nose.",
+      "set": "cafeteria",
+      "place": {
+        "kid": [
+          0,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "kid",
+          "do": "face",
+          "face": "confused",
+          "at": "w0"
+        },
+        {
+          "who": "kid",
+          "do": "point",
+          "xy": [
+            0,
+            3
+          ],
+          "at": "w3"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ]
+    },
+    {
+      "text": "Today the lunch lady pushed a giant tray toward Milo.",
+      "set": "cafeteria",
+      "place": {
+        "lunchlady": [
+          -1,
+          -2.8,
+          0
+        ],
+        "milo": [
+          3,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "lunchlady",
+          "do": "point",
+          "xy": [
+            3,
+            1
+          ],
+          "at": "w4"
+        },
+        {
+          "who": "milo",
+          "do": "face",
+          "face": "worried",
+          "at": "w5"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "props": [
+        {
+          "prop": "tray",
+          "name": "giant tray",
+          "pos": [
+            -4,
+            -2.8,
+            3.2
+          ],
+          "path": [
+            [
+              0,
+              -4,
+              -2.8,
+              0,
+              3.2,
+              0
+            ],
+            [
+              "w5",
+              3,
+              1,
+              10,
+              3.2,
+              0
+            ]
+          ],
+          "scale": 1.5
+        }
+      ],
+      "shots": [
+        {
+          "on": "lunchlady",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": 0
+        },
+        {
+          "on": [
+            "milo",
+            "prop:giant tray"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 45,
+          "at": "w3"
+        }
+      ]
+    },
+    {
+      "text": "The tray wobbled.",
+      "set": "cafeteria",
+      "place": {
+        "milo": [
+          3,
+          1,
+          0
+        ]
+      },
+      "do": [],
+      "life": [
+        0,
+        0
+      ],
+      "props": [
+        {
+          "prop": "tray",
+          "name": "tray",
+          "pos": [
+            3,
+            1,
+            3
+          ],
+          "path": [
+            [
+              0,
+              3,
+              1,
+              -15,
+              3,
+              0
+            ],
+            [
+              "w1",
+              3.6,
+              1,
+              25,
+              3.2,
+              20
+            ],
+            [
+              "w2",
+              2.4,
+              1,
+              -20,
+              2.8,
+              -20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Milo wobbled too.",
+      "set": "cafeteria",
+      "place": {
+        "milo": [
+          3,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "milo",
+          "do": "face",
+          "face": "worried",
+          "at": "w0"
+        },
+        {
+          "who": "milo",
+          "do": "backwards",
+          "dist": 1,
+          "dur": 0.6,
+          "at": "w1"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ]
+    },
+    {
+      "text": "Then he tripped over his own shoes.",
+      "set": "cafeteria",
+      "place": {
+        "milo": [
+          3,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "milo",
+          "do": "face",
+          "face": "shock",
+          "at": "w2"
+        },
+        {
+          "who": "milo",
+          "do": "fall",
+          "at": "w4",
+          "direction": -1
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "sfx": [
+        [
+          "thud",
+          "w4",
+          0.7
+        ]
+      ],
+      "shots": [
+        {
+          "on": "milo",
+          "size": "medium",
+          "height": "ground",
+          "az": 0,
+          "at": 0
+        }
+      ]
+    },
+    {
+      "text": "The tray spun up into the air.",
+      "set": "cafeteria",
+      "place": {
+        "milo": [
+          3,
+          1,
+          0
+        ]
+      },
+      "do": [],
+      "life": [
+        0,
+        0
+      ],
+      "props": [
+        {
+          "prop": "tray",
+          "name": "tray",
+          "pos": [
+            3,
+            1,
+            1.2
+          ],
+          "path": [
+            [
+              0,
+              3,
+              1,
+              0,
+              1.2,
+              0
+            ],
+            [
+              "w4",
+              3,
+              1,
+              180,
+              8,
+              0
+            ],
+            [
+              "w8",
+              3,
+              1,
+              360,
+              7,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "The lunch lady laughed and slapped the counter.",
+      "set": "cafeteria",
+      "place": {
+        "lunchlady": [
+          -1,
+          -2.8,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "lunchlady",
+          "do": "face",
+          "face": "joy",
+          "at": "w0"
+        },
+        {
+          "who": "lunchlady",
+          "do": "wave",
+          "at": "w4"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "sfx": [
+        [
+          "punch_light",
+          "w5",
+          0.5
+        ]
+      ]
+    },
+    {
+      "text": "Twenty kids shouted.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          -2,
+          1,
+          -90
+        ]
+      },
+      "do": [],
+      "life": [
+        0,
+        0
+      ],
+      "shots": [
+        {
+          "on": "narrator",
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "at": 0
+        }
+      ],
+      "followers": [
+        {
+          "leader": "narrator",
+          "n": 8,
+          "cols": 4,
+          "gap": 4,
+          "row": 4,
+          "back": 5,
+          "gait": "walk"
+        }
+      ]
+    },
+    {
+      "text": "Milo reached for it, but he was too short.",
+      "set": "cafeteria",
+      "place": {
+        "milo": [
+          3,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "milo",
+          "do": "face",
+          "face": "worried",
+          "at": "w0"
+        },
+        {
+          "who": "milo",
+          "do": "jump",
+          "at": "w3",
+          "height": 2.5
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "props": [
+        {
+          "prop": "tray",
+          "name": "tray",
+          "pos": [
+            3,
+            1,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "text": "I ran.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          -3,
+          1,
+          -90
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "run",
+          "to": [
+            1,
+            1
+          ],
+          "at": "w0"
+        },
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "determined",
+          "at": "w0"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ]
+    },
+    {
+      "text": "The tray was almost down.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          0,
+          1,
+          -90
+        ]
+      },
+      "do": [],
+      "life": [
+        0,
+        0
+      ],
+      "props": [
+        {
+          "prop": "tray",
+          "name": "tray",
+          "pos": [
+            3,
+            1,
+            5
+          ],
+          "path": [
+            [
+              0,
+              3,
+              1,
+              0,
+              6,
+              0
+            ],
+            [
+              "w4",
+              2,
+              1,
+              90,
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "I slid across the floor.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          0,
+          1,
+          -90
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "slide",
+          "dist": 4,
+          "at": "w0"
+        },
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "determined",
+          "at": "w0"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "shots": [
+        {
+          "on": "narrator",
+          "size": "medium",
+          "height": "ground",
+          "az": 0,
+          "at": 0,
+          "follow": true
+        }
+      ]
+    },
+    {
+      "text": "My arm hit the tray one inch above the ground.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          1,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "determined",
+          "at": "w0"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "props": [
+        {
+          "prop": "tray",
+          "name": "tray",
+          "pos": [
+            1.8,
+            1,
+            0.45
+          ],
+          "path": [
+            [
+              0,
+              1.8,
+              1,
+              0,
+              0.45,
+              0
+            ],
+            [
+              "w3",
+              1.8,
+              1,
+              25,
+              1.5,
+              0
+            ],
+            [
+              "w5",
+              1.8,
+              1,
+              0,
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "The tray bounced off my fingers.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          1,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "jump",
+          "at": "w3",
+          "height": 2
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "props": [
+        {
+          "prop": "tray",
+          "name": "tray",
+          "pos": [
+            1.8,
+            1,
+            0.45
+          ],
+          "path": [
+            [
+              0,
+              1.8,
+              1,
+              0,
+              0.45,
+              0
+            ],
+            [
+              "w2",
+              1.8,
+              1,
+              25,
+              1.4,
+              0
+            ],
+            [
+              "w4",
+              1.8,
+              1,
+              0,
+              2,
+              0
+            ]
+          ]
+        }
+      ],
+      "sfx": [
+        [
+          "ui_pop",
+          "w4",
+          0.5
+        ]
+      ]
+    },
+    {
+      "text": "I caught it!",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          1,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "happy",
+          "at": "w0"
+        },
+        {
+          "who": "narrator",
+          "do": "hold",
+          "item": "tray",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "props": [
+        {
+          "prop": "tray",
+          "name": "tray",
+          "pos": [
+            1.8,
+            1,
+            0.45
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Milo stayed human.",
+      "set": "cafeteria",
+      "place": {
+        "milo": [
+          3,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "milo",
+          "do": "face",
+          "face": "happy",
+          "at": "w0"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ]
+    },
+    {
+      "text": "The lunch lady stomped out of the cafeteria.",
+      "set": "cafeteria",
+      "place": {
+        "lunchlady": [
+          -1,
+          -2.8,
+          -90
+        ]
+      },
+      "do": [
+        {
+          "who": "lunchlady",
+          "do": "face",
+          "face": "angry",
+          "at": "w0"
+        },
+        {
+          "who": "lunchlady",
+          "do": "run",
+          "to": [
+            13,
+            -2.8
+          ],
+          "at": "w0"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ]
+    },
+    {
+      "text": "Milo hugged me.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          -1,
+          1,
+          0
+        ],
+        "milo": [
+          2,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "milo",
+          "do": "hug",
+          "to": "narrator",
+          "at": "w0",
+          "until": "w3"
+        },
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "happy",
+          "at": "w0"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ]
+    },
+    {
+      "text": "I set the tray down very carefully.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          -1,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "hold",
+          "item": "tray",
+          "at": "w0"
+        },
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "serious",
+          "at": "w0"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "props": [
+        {
+          "prop": "tray",
+          "name": "tray",
+          "pos": [
+            -2.2,
+            1,
+            0.08
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "on": "prop:tray",
+          "size": "wide",
+          "height": "ground",
+          "az": 0,
+          "at": 0
+        },
+        {
+          "on": "narrator",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w4"
+        }
+      ]
+    },
+    {
+      "text": "Then I dropped mine.",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          -1,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "shock",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "props": [
+        {
+          "prop": "tray",
+          "name": "tray",
+          "pos": [
+            -1.6,
+            1,
+            3.2
+          ],
+          "path": [
+            [
+              0,
+              -1.6,
+              1,
+              0,
+              3.2,
+              0
+            ],
+            [
+              "w4",
+              -1.6,
+              1,
+              25,
+              0.1,
+              75
+            ]
+          ]
+        }
+      ],
+      "sfx": [
+        [
+          "ui_scratch_1",
+          "w2",
+          0.4
+        ]
+      ]
+    },
+    {
+      "text": "Anyone want to catch it?",
+      "set": "cafeteria",
+      "place": {
+        "narrator": [
+          -1,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "narrator",
+          "do": "face",
+          "face": "shock",
+          "at": "w0"
+        },
+        {
+          "who": "narrator",
+          "do": "point",
+          "xy": [
+            -1,
+            -2
+          ],
+          "at": "w3"
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "props": [
+        {
+          "prop": "tray",
+          "name": "tray",
+          "pos": [
+            -1.6,
+            1,
+            1.8
+          ],
+          "path": [
+            [
+              0,
+              -1.6,
+              1,
+              25,
+              1.8,
+              0
+            ],
+            [
+              "w3",
+              -1.6,
+              1,
+              0,
+              0.1,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
