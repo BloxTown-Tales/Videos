@@ -68,3 +68,34 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 | `bounce/render/`, `bounce/render/setlib/` | sets (built-in and saved) |
 | `examples/demo/` | the smallest complete example (script.txt + plan.json) |
 | `assets/` | characters, set models, sounds, textures, fonts |
+
+## Reference Visual & Pacing Style
+
+# Style & Direction Blueprint (3D Blocky Shorts)
+
+## 1. Cut Rhythm & Pacing
+* **Average Shot Duration:** 1.5 to 2.5 seconds.
+* **Hook Speed (First 2s):** Hyper-fast pacing; expect 2 to 3 rapid cuts (every 0.5 to 0.75 seconds) in the opening seconds to visually establish the premise immediately alongside the first spoken sentence.
+* **Camera Cadence:** Angles or shot scales must change frequently (every 2.5 seconds max). No lingering on static frames; keep visual momentum high to maintain viewer retention.
+
+## 2. Camera Rules
+* **Framing Mix:** 60% Medium (waist-up/chest-up), 30% Close-up (tight on the head/shoulders for tension or reveals), 10% Wide (brief scene/world establishing).
+* **Camera Height & FOV:** Eye-level to slightly low-angle (hero angle) to make the blocky subjects feel grounded. Use 35mm–50mm equivalent focal lengths to prevent wide-angle edge distortion on cubic geometry.
+* **Movement Rules:** Hard snap cuts are strictly preferred over smooth pans or tracking shots. 
+* **Wall Clipping:** Implement a strict minimum camera collision radius (e.g., 0.5m) to prevent the camera from clipping through interior walls during tight indoor angles.
+
+## 3. Character Acting & Poses
+* **Body Exaggeration:** Because blocky characters lack fluid facial expressions, compensate entirely with body language. Use heavy torso leans, broad shoulder shifts, and wide arm gestures to convey emotion.
+* **Head Tilts & Snaps:** Rely on sharp 15–20 degree head snaps (completed over just 2-3 frames) to communicate sudden realization, shock, or a shift in focus.
+* **Reaction Timing:** Physical reactions should be anticipatory. Start the character's movement 0.1 to 0.2 seconds *before* the corresponding spoken keyword so the peak of the pose lands exactly on the word.
+* **Prop Positioning:** Parent held objects to the hand/IK bone with a strict positive offset. Props must float slightly off the hand's surface to prevent them from sinking into and clipping through the blocky mesh during fast animations.
+
+## 4. Lighting & Color Vibe
+* **Contrast & Shadows:** High-contrast key lighting paired with soft, highly diffused shadows. Soft shadows are mandatory to smooth out the harsh, jagged edges of the blocky models.
+* **Background Separation:** A strong, bright rim light (backlight) is required on the main characters at all times to physically punch them out from dark or similarly colored backgrounds.
+* **Bloom & Glow:** Low-threshold, moderate-intensity bloom on emissive materials (e.g., glowing eyes, magical effects, or neon elements) to create visual pop and focus.
+* **Depth of Field:** Aggressive background blur on Medium and Close-up shots to force the viewer's eye squarely onto the character and obscure low-poly background assets.
+
+## 5. Audio-to-Visual Sync Rules
+* **Action to Audio Hits:** Physical impacts, major pose snaps, and camera cuts must land perfectly on the leading consonant of the sentence's main noun, verb, or heavy sound effect (like a knock or a bang).
+* **Ending Timing (The 58-Second Rule):** The final audio phrase (usually a dramatic twist or cliffhanger line) and visual resolution must wrap up entirely by the 0:56–0:58 mark. Leave a 0.5 to 1-second static beat or a clean blackout before the file ends. This ensures a seamless, infinite loop back to the hook and prevents the YouTube Shorts ending UI from covering the climax.
