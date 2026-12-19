@@ -12,32 +12,30 @@
       "set": "cafeteria",
       "place": {
         "principal": [
-          -3,
-          1,
-          -90
+          -0.5,
+          1.0,
+          0
         ]
       },
       "do": [
         {
           "who": "principal",
-          "do": "run",
-          "to": [
-            3,
-            1
-          ],
-          "at": "w0"
+          "do": "hold",
+          "item": "tray",
+          "at": "w0",
+          "until": "w3"
         },
         {
           "who": "principal",
           "do": "face",
           "face": "shock",
-          "at": "w0"
+          "at": "w3"
         },
         {
           "who": "principal",
           "do": "turkey",
           "id": "hook_bird",
-          "at": "w3"
+          "at": "w5"
         }
       ],
       "life": [
@@ -49,26 +47,35 @@
           "prop": "tray",
           "name": "tray",
           "pos": [
-            -3.6,
-            1,
-            3.2
+            -0.5,
+            2.95,
+            0.07
           ],
+          "show": "w3",
           "path": [
             [
+              "w3",
+              -0.5,
+              2.32,
               0,
-              -3.6,
-              1,
-              0,
-              3.2,
+              3.18,
               0
             ],
             [
-              "w2",
-              -3,
-              1,
-              35,
-              0.1,
-              70
+              "w3+0.12",
+              -0.5,
+              2.55,
+              8,
+              1.75,
+              10
+            ],
+            [
+              "w3+0.28",
+              -0.5,
+              2.95,
+              18,
+              0.07,
+              0
             ]
           ]
         }
@@ -78,49 +85,45 @@
           "id": "hook_bird",
           "style": "pigeon",
           "at": "principal",
-          "show": "w3",
+          "show": "w5",
           "scale": 0.65,
-          "walk": [
-            [
-              "w4",
-              4,
-              1
-            ]
-          ],
           "pecks": [
-            "w5"
+            "w9"
           ]
         }
       ],
       "sfx": [
         [
-          "boing",
-          "w2",
+          "thud",
+          "w3+0.28",
           0.7
+        ],
+        [
+          "boing",
+          "w5",
+          0.5
         ]
       ],
       "shots": [
         {
-          "on": [
-            "principal",
-            "prop:tray"
-          ],
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": 0,
-          "kick": "w2"
-        },
-        {
-          "on": {
-            "x": -1,
-            "y": 1,
-            "yaw": 0
-          },
+          "on": "principal",
           "size": "medium",
           "height": "chest",
           "az": 0,
-          "at": "w3"
+          "at": 0,
+          "kick": "w5"
+        },
+        {
+          "on": {
+            "x": -0.5,
+            "y": 1.0,
+            "yaw": 0
+          },
+          "size": "medium",
+          "height": "high",
+          "az": 0,
+          "at": "w5",
+          "world_az": true
         }
       ]
     },
@@ -137,9 +140,22 @@
       "do": [
         {
           "who": "principal",
+          "do": "hold",
+          "item": "tray",
+          "at": "w0",
+          "until": "w4"
+        },
+        {
+          "who": "principal",
+          "do": "face",
+          "face": "shock",
+          "at": "w4"
+        },
+        {
+          "who": "principal",
           "do": "turkey",
           "id": "principal_bird",
-          "at": "w5"
+          "at": "w8"
         }
       ],
       "life": [
@@ -151,26 +167,35 @@
           "prop": "tray",
           "name": "tray",
           "pos": [
-            -0.6,
-            1,
-            3.2
+            0,
+            2.95,
+            0.07
           ],
+          "show": "w4",
           "path": [
             [
+              "w0+0.76",
               0,
-              -0.6,
-              1,
+              2.32,
               0,
-              3.2,
+              3.18,
               0
             ],
             [
-              "w4",
-              -0.6,
-              1,
-              20,
-              0.1,
-              70
+              "w0+0.88",
+              0,
+              2.55,
+              8,
+              1.75,
+              10
+            ],
+            [
+              "w0+1.04",
+              0,
+              2.95,
+              18,
+              0.07,
+              0
             ]
           ]
         }
@@ -180,11 +205,44 @@
           "id": "principal_bird",
           "style": "pigeon",
           "at": "principal",
-          "show": "w5",
+          "show": "w8",
           "scale": 0.65,
           "pecks": [
-            "w8"
+            "w10"
           ]
+        }
+      ],
+      "sfx": [
+        [
+          "thud",
+          "w0+1.04",
+          0.7
+        ],
+        [
+          "boing",
+          "w8",
+          0.5
+        ]
+      ],
+      "shots": [
+        {
+          "on": "principal",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": 0
+        },
+        {
+          "on": {
+            "x": 0,
+            "y": 1,
+            "yaw": 0
+          },
+          "size": "medium",
+          "height": "high",
+          "az": 0,
+          "at": "w8",
+          "world_az": true
         }
       ]
     },
@@ -434,7 +492,7 @@
               -1.4,
               1,
               25,
-              0.1,
+              0.3,
               25
             ]
           ]
@@ -1357,23 +1415,33 @@
       "set": "cafeteria",
       "place": {
         "narrator": [
-          0,
           1,
-          -90
+          0.8,
+          0
         ]
       },
       "do": [
         {
           "who": "narrator",
-          "do": "slide",
-          "dist": 4,
-          "at": "w0"
+          "do": "pose",
+          "pose": {
+            "torso.pitch": 96,
+            "head.nod": -100,
+            "larm.swing": 35,
+            "larm.raise": 10,
+            "larm.twist": -20,
+            "rarm.swing": 110,
+            "rarm.raise": 20,
+            "rarm.twist": 0
+          },
+          "face": "determined",
+          "at": "w1"
         },
         {
           "who": "narrator",
-          "do": "face",
-          "face": "determined",
-          "at": "w0"
+          "do": "slide",
+          "dist": 1.0,
+          "at": "w1"
         }
       ],
       "life": [
@@ -1385,7 +1453,7 @@
           "on": "narrator",
           "size": "medium",
           "height": "ground",
-          "az": 0,
+          "az": 15,
           "at": 0,
           "follow": true
         }
@@ -1397,16 +1465,41 @@
       "place": {
         "narrator": [
           1,
-          1,
+          1.8,
           0
         ]
       },
       "do": [
         {
           "who": "narrator",
-          "do": "face",
+          "do": "pose",
+          "pose": {
+            "torso.pitch": 92,
+            "head.nod": -95,
+            "larm.swing": 35,
+            "larm.raise": 10,
+            "larm.twist": -20,
+            "rarm.swing": 75,
+            "rarm.raise": 35,
+            "rarm.twist": 0
+          },
           "face": "determined",
           "at": "w0"
+        },
+        {
+          "who": "narrator",
+          "do": "pose",
+          "pose": {
+            "torso.pitch": 100,
+            "head.nod": -110,
+            "larm.swing": 40,
+            "larm.raise": 10,
+            "larm.twist": -20,
+            "rarm.swing": 130,
+            "rarm.raise": 20,
+            "rarm.twist": 0
+          },
+          "at": "w1"
         }
       ],
       "life": [
@@ -1418,36 +1511,56 @@
           "prop": "tray",
           "name": "tray",
           "pos": [
-            1.8,
-            1,
-            0.45
+            1.2,
+            3.0,
+            0.08
           ],
           "path": [
             [
+              "w0",
+              1.2,
+              3.0,
               0,
-              1.8,
-              1,
-              0,
-              0.45,
+              0.55,
               0
             ],
             [
-              "w3",
-              1.8,
-              1,
-              25,
-              1.5,
+              "w2",
+              1.2,
+              3.0,
+              4,
+              0.08,
               0
             ],
             [
-              "w5",
-              1.8,
-              1,
+              "w6",
+              1.2,
+              3.0,
+              -4,
+              0.08,
+              0
+            ],
+            [
+              "w9",
+              1.2,
+              3.0,
               0,
-              2,
+              0.08,
               0
             ]
           ]
+        }
+      ],
+      "shots": [
+        {
+          "on": [
+            "narrator",
+            "prop:tray"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 8,
+          "at": 0
         }
       ]
     },
@@ -1457,16 +1570,42 @@
       "place": {
         "narrator": [
           1,
-          1,
+          1.8,
           0
         ]
       },
       "do": [
         {
           "who": "narrator",
-          "do": "jump",
-          "at": "w3",
-          "height": 2
+          "do": "pose",
+          "pose": {
+            "torso.pitch": 100,
+            "head.nod": -110,
+            "larm.swing": 40,
+            "larm.raise": 10,
+            "larm.twist": -20,
+            "rarm.swing": 130,
+            "rarm.raise": 20,
+            "rarm.twist": 0
+          },
+          "face": "determined",
+          "at": "w0"
+        },
+        {
+          "who": "narrator",
+          "do": "pose",
+          "pose": {
+            "torso.pitch": 0,
+            "head.nod": 0,
+            "larm.swing": 80,
+            "larm.raise": 0,
+            "larm.twist": -5,
+            "rarm.swing": 80,
+            "rarm.raise": 0,
+            "rarm.twist": -5
+          },
+          "face": "happy",
+          "at": "w4"
         }
       ],
       "life": [
@@ -1478,33 +1617,49 @@
           "prop": "tray",
           "name": "tray",
           "pos": [
-            1.8,
-            1,
-            0.45
+            1.2,
+            3.0,
+            0.08
           ],
           "path": [
             [
+              "w0",
+              1.2,
+              3.0,
               0,
-              1.8,
-              1,
+              0.08,
+              0
+            ],
+            [
+              "w1",
+              1.2,
+              3.0,
               0,
-              0.45,
+              0.08,
               0
             ],
             [
               "w2",
-              1.8,
-              1,
-              25,
-              1.4,
+              1.15,
+              3.04,
+              10,
+              1.55,
+              -8
+            ],
+            [
+              "w3",
+              1.08,
+              3.1,
+              18,
+              3.25,
               0
             ],
             [
-              "w4",
-              1.8,
-              1,
-              0,
-              2,
+              "w5",
+              1.0,
+              3.12,
+              6,
+              3.18,
               0
             ]
           ]
@@ -1512,10 +1667,35 @@
       ],
       "sfx": [
         [
-          "ui_pop",
-          "w4",
+          "boing",
+          "w2",
           0.5
+        ],
+        [
+          "ui_pop",
+          "w5",
+          0.4
         ]
+      ],
+      "shots": [
+        {
+          "on": [
+            "narrator",
+            "prop:tray"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 8,
+          "at": 0
+        },
+        {
+          "on": "narrator",
+          "size": "medium",
+          "height": "chest",
+          "az": 10,
+          "at": "w3",
+          "pose_at": "w4+0.2"
+        }
       ]
     },
     {
@@ -1524,7 +1704,7 @@
       "place": {
         "narrator": [
           1,
-          1,
+          1.8,
           0
         ]
       },
@@ -1539,22 +1719,21 @@
           "who": "narrator",
           "do": "hold",
           "item": "tray",
-          "at": "w2"
+          "at": "w0"
         }
       ],
       "life": [
         0,
         0
       ],
-      "props": [
+      "shots": [
         {
-          "prop": "tray",
-          "name": "tray",
-          "pos": [
-            1.8,
-            1,
-            0.45
-          ]
+          "on": "narrator",
+          "size": "medium",
+          "height": "chest",
+          "az": 10,
+          "at": 0,
+          "kick": "w2"
         }
       ]
     },
@@ -1602,7 +1781,7 @@
           "who": "lunchlady",
           "do": "run",
           "to": [
-            13,
+            11,
             -2.8
           ],
           "at": "w0"
@@ -1611,6 +1790,18 @@
       "life": [
         0,
         0
+      ],
+      "shots": [
+        {
+          "on": "lunchlady",
+          "size": "medium",
+          "height": "chest",
+          "az": -90,
+          "world_az": true,
+          "follow": 0.35,
+          "amount": 0.2,
+          "at": 0
+        }
       ]
     },
     {
@@ -1646,6 +1837,19 @@
       "life": [
         0,
         0
+      ],
+      "shots": [
+        {
+          "on": [
+            "narrator",
+            "milo"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "at": 0
+        }
       ]
     },
     {
@@ -1661,15 +1865,47 @@
       "do": [
         {
           "who": "narrator",
-          "do": "hold",
-          "item": "tray",
+          "do": "face",
+          "face": "serious",
           "at": "w0"
         },
         {
           "who": "narrator",
-          "do": "face",
-          "face": "serious",
-          "at": "w0"
+          "do": "hold",
+          "item": "tray",
+          "at": "w0",
+          "until": "w2"
+        },
+        {
+          "who": "narrator",
+          "do": "pose",
+          "at": "w2",
+          "pose": {
+            "torso.pitch": 32,
+            "head.nod": 18,
+            "larm.swing": 58,
+            "larm.raise": 0,
+            "larm.twist": -8,
+            "rarm.swing": 58,
+            "rarm.raise": 0,
+            "rarm.twist": -8
+          }
+        },
+        {
+          "who": "narrator",
+          "do": "pose",
+          "at": "w6+0.1",
+          "face": "happy",
+          "pose": {
+            "torso.pitch": 0,
+            "head.nod": 0,
+            "larm.swing": 0,
+            "larm.raise": 0,
+            "larm.twist": 0,
+            "rarm.swing": 0,
+            "rarm.raise": 0,
+            "rarm.twist": 0
+          }
         }
       ],
       "life": [
@@ -1681,25 +1917,63 @@
           "prop": "tray",
           "name": "tray",
           "pos": [
-            -2.2,
-            1,
-            0.08
+            -1,
+            2.55,
+            0.07
+          ],
+          "show": "w2",
+          "path": [
+            [
+              "w2",
+              -1,
+              2.32,
+              0,
+              3.18,
+              0
+            ],
+            [
+              "w4",
+              -1,
+              2.42,
+              0,
+              1.7,
+              0
+            ],
+            [
+              "w6",
+              -1,
+              2.55,
+              0,
+              0.07,
+              0
+            ]
           ]
         }
       ],
+      "sfx": [
+        [
+          "hit_soft_light",
+          "w6",
+          0.35
+        ]
+      ],
       "shots": [
-        {
-          "on": "prop:tray",
-          "size": "wide",
-          "height": "ground",
-          "az": 0,
-          "at": 0
-        },
         {
           "on": "narrator",
           "size": "medium",
           "height": "chest",
-          "az": 0,
+          "az": 8,
+          "at": 0
+        },
+        {
+          "on": [
+            "narrator",
+            "prop:tray"
+          ],
+          "size": "medium",
+          "height": "ground",
+          "az": 10,
+          "world_az": true,
           "at": "w4"
         }
       ]
@@ -1717,6 +1991,13 @@
       "do": [
         {
           "who": "narrator",
+          "do": "hold",
+          "item": "tray",
+          "at": "w0",
+          "until": "w2"
+        },
+        {
+          "who": "narrator",
           "do": "face",
           "face": "shock",
           "at": "w2"
@@ -1731,36 +2012,55 @@
           "prop": "tray",
           "name": "tray",
           "pos": [
-            -1.6,
-            1,
-            3.2
+            -1,
+            2.55,
+            0.07
           ],
+          "show": "w2",
           "path": [
             [
+              "w2",
+              -1,
+              2.32,
               0,
-              -1.6,
-              1,
-              0,
-              3.2,
+              3.18,
               0
             ],
             [
-              "w4",
-              -1.6,
-              1,
-              25,
-              0.1,
-              75
+              "w2+0.10",
+              -1,
+              2.42,
+              10,
+              1.6,
+              10
+            ],
+            [
+              "w3",
+              -1,
+              2.55,
+              0,
+              0.07,
+              0
             ]
           ]
         }
       ],
       "sfx": [
         [
-          "ui_scratch_1",
-          "w2",
-          0.4
+          "thud",
+          "w3",
+          0.7
         ]
+      ],
+      "shots": [
+        {
+          "on": "narrator",
+          "size": "medium",
+          "height": "chest",
+          "az": 8,
+          "at": 0,
+          "kick": "w3"
+        }
       ]
     },
     {
@@ -1784,8 +2084,8 @@
           "who": "narrator",
           "do": "point",
           "xy": [
-            -1,
-            -2
+            -0.2,
+            2.4
           ],
           "at": "w3"
         }
@@ -1799,28 +2099,30 @@
           "prop": "tray",
           "name": "tray",
           "pos": [
-            -1.6,
-            1,
-            1.8
-          ],
-          "path": [
-            [
-              0,
-              -1.6,
-              1,
-              25,
-              1.8,
-              0
-            ],
-            [
-              "w3",
-              -1.6,
-              1,
-              0,
-              0.1,
-              0
-            ]
+            -1,
+            2.55,
+            0.07
           ]
+        }
+      ],
+      "shots": [
+        {
+          "on": "narrator",
+          "size": "medium",
+          "height": "chest",
+          "az": 8,
+          "at": 0
+        },
+        {
+          "on": [
+            "narrator",
+            "prop:tray"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 10,
+          "world_az": true,
+          "at": "w3"
         }
       ]
     }

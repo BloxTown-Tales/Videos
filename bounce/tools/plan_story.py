@@ -589,7 +589,13 @@ def build_beat(plan, i):
             t_end = at(d["until"]) if "until" in d else dur
             item = d.get("item", "phone")
             hold_item(a, item, t, t_end)
-            if item not in ("phone", "camera") and d.get("arm") != "down":   # classic Roblox tool hold
+            if item == "tray":                   # both arms support a carried tray, hands outside its rim
+                A.pose(a, t, {"larm.swing": 80, "larm.raise": 0, "larm.twist": -5,
+                              "rarm.swing": 80, "rarm.raise": 0, "rarm.twist": -5}, face=d.get("face"))
+                if t_end < dur - 0.2:
+                    A.pose(a, t_end, {"larm.swing": 0, "larm.raise": 0, "larm.twist": 0,
+                                      "rarm.swing": 0, "rarm.raise": 0, "rarm.twist": 0})
+            elif item not in ("phone", "camera") and d.get("arm") != "down":   # classic Roblox tool hold
                 A.pose(a, t, {"rarm.swing": 88, "rarm.raise": -4}, face=d.get("face"))
                 if t_end < dur - 0.2:
                     A.pose(a, t_end, {"rarm.swing": 0, "rarm.raise": 0})

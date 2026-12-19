@@ -132,7 +132,7 @@ HELD = {}
 BELLY = {}
 
 
-def _hand_item(kind, arm):
+def _hand_item(kind, arm, rig=None):
     import bmesh  # noqa
     def bx(name, size, loc, color, emit=0.0):
         me = bpy.data.meshes.new(name)
@@ -147,6 +147,12 @@ def _hand_item(kind, arm):
         ob.parent = arm
         ob.location = loc
         return ob
+    if kind == "tray" and rig is not None:        # carried against the chest, forward of the torso, never inside it
+        import proplib
+        root = proplib.build(kind, parent=rig["joints"]["Torso"])
+        root.location = (0.0, 1.32, 0.18)
+        root.rotation_euler = (0.0, 0.0, 0.0)
+        return [root] + list(root.children_recursive)
     if kind not in ("phone", "camera"):           # prop library item, gripped per core/propinfo.py
         import proplib
         sys.path.insert(0, os.path.join(os.path.dirname(HERE), "core"))
@@ -167,11 +173,12 @@ def _hand_item(kind, arm):
 
 
 for aname, items in (data.get("held") or {}).items():
-    arm = rigs[aname]["parts"].get("Right Arm")
-    if arm is None:
-        continue
+    rig = rigs[aname]
+    arm = rig["parts"].get("Right Arm")
     for kind, t0, t1 in items:
-        HELD.setdefault(aname, []).append((_hand_item(kind, arm), t0, t1))
+        if kind != "tray" and arm is None:
+            continue
+        HELD.setdefault(aname, []).append((_hand_item(kind, arm, rig), t0, t1))
 
 for aname, rig in rigs.items():
     if any("girth" in fr["actors"].get(aname, {}) for fr in frames[:: max(1, len(frames) // 40)] + frames[-1:]):
