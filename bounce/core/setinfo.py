@@ -61,6 +61,16 @@ SETS = {
         regions=[((-200, -3, 200, 3), "concrete")],
         stage=(-20, -3, 20, 8), lanes=[(-70, 0.5, 70, 0.5), (-70, -16, 70, -16)],
         spots=[(-14, 10, 200), (16, 11, 160)]),
+    "town_street": dict(
+        use="small town main street at night: brick clock tower and cobblestone plaza, wet road, glowing "
+            "houses, white picket fences, amber gooseneck streetlights, pine trees",
+        look="town_night", surface="concrete", ambience=("amb_street", 28),
+        regions=[((-200, -14, 200, -6), "concrete"), ((-200, -16.5, 200, -14), "concrete"),
+                 ((-200, -6, 200, -3.5), "concrete"), ((-200, -120, 200, -16.5), "grass"),
+                 ((27, -3.5, 200, 120), "grass"), ((-200, -3.5, -27, 120), "grass")],
+        stage=(-16, -3, 16, 8),
+        lanes=[(-80, -15.25, 80, -15.25), (-70, -4.75, 70, -4.75), (-30, 11.5, 30, 11.5)],
+        spots=[(-20, 3.5, 40), (20, 8.0, -35), (0, 13.2, 180)]),
 }
 
 

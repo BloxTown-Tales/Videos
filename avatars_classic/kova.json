@@ -1,0 +1,39 @@
+{
+  "name": "kova",
+  "role": "classmate",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#E8C19A",
+    "torso": "#E8C19A",
+    "left_arm": "#E8C19A",
+    "right_arm": "#E8C19A",
+    "left_leg": "#E8C19A",
+    "right_leg": "#E8C19A"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "outfit": {
+    "top": {
+      "style": "hoodie",
+      "color": "#4E5156"
+    },
+    "bottom": {
+      "style": "jeans",
+      "color": "#161618",
+      "shoes": "#E8EAED",
+      "sole": "#F2F2F2"
+    },
+    "logo": {
+      "style": "isometric_cube",
+      "color": "#66F0FF",
+      "center": [
+        0.0,
+        0.13
+      ],
+      "size": 0.31
+    }
+  },
+  "accessories": [
+    139952763739095,
+    13395037201
+  ]
+}

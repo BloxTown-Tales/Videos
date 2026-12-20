@@ -8,6 +8,8 @@ Styles (all face +y at yaw 0, base at z = 0, kid-sized so `scale` sets the size 
   queen       the Cootie Queen: crowned, angry face, purple-spotted, big wings; use scale 3.5-4.5
   dog         a friendly brown dog with floppy ears and a red collar (scale 0.8)
   gatekeeper  the maze's stone giant ("gatekeeper[:reach|:wide][:red]"); use scale 3.5-4.5
+  shadow_mimic  a lanky living shadow that copies the cast: void-black body, slanted white-violet eyes, long claws
+  fog_entity  a towering faceless void-charcoal silhouette with spindly crane-claw arms and pinpoint cyan eyes
 
 Wing pivots are empties named "bugwing_L/R"; sets.prop() keyframes their flap along the prop's path.
 Used through the turkey/creature system: plan beat "turkeys": [{"id": "q", "style": "queen", "scale": 4, ...}].
@@ -16,7 +18,7 @@ import math
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "shadow_mimic", "fog_entity")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -194,6 +196,105 @@ def gatekeeper(k, pose="down", red=False):
             piv.rotation_euler = (math.radians(6), math.radians(sx * 6), 0)
 
 
+def _build_shadow_mimic(k, arg=None):
+    """A lanky living shadow that copies whoever it follows: matte void-black R6-ish frame, slanted glowing
+    eyes, a jagged violet grin line and long three-fingered claws hanging past its knees. Kid-sized (~6.6 tall)."""
+    import bpy
+    body, edge = "#0B0A10", "#14121C"
+    glow = "#EAF0FF" if arg != "red" else "#FFE6E6"
+    accent = "#8B5CF6" if arg != "red" else "#EF4444"
+    # legs + flat shadow feet
+    for sx in (-1, 1):
+        k.box((0.72, 0.78, 2.3), (sx * 0.44, 0.0, 1.25), body, rough=0.85, bevel=0.12)
+        k.box((0.82, 1.25, 0.34), (sx * 0.44, 0.16, 0.17), edge, rough=0.85, bevel=0.12)
+    k.box((1.9, 1.0, 0.55), (0.0, 0.0, 2.55), edge, rough=0.85, bevel=0.14)                     # hips
+    k.box((2.05, 1.08, 2.35), (0.0, 0.02, 3.92), body, rot=(4, 0, 0), rough=0.85, bevel=0.16)   # lanky torso
+    k.box((0.10, 0.08, 1.15), (0.0, 0.56, 4.05), accent, emit=3.0, rough=0.4, bevel=0.0)        # chest fissure
+    k.box((0.75, 0.09, 0.10), (-0.22, 0.55, 4.35), accent, rot=(0, 0, 26), emit=3.0, rough=0.4, bevel=0.0)
+    k.box((0.60, 0.09, 0.10), (0.20, 0.55, 3.70), accent, rot=(0, 0, -30), emit=3.0, rough=0.4, bevel=0.0)
+    k.box((2.65, 1.05, 0.5), (0.0, 0.0, 5.02), edge, rough=0.85, bevel=0.16)                     # shoulders
+    k.box((0.42, 0.42, 0.26), (0.0, 0.0, 5.32), body, rough=0.85, bevel=0.06)                   # neck
+    # tilted head with slanted glowing eyes and a wide grin
+    k.box((1.52, 1.42, 1.5), (0.0, 0.03, 6.12), body, rot=(2, -4, 7), rough=0.85, bevel=0.22)
+    for sx in (-1, 1):
+        k.box((0.46, 0.10, 0.20), (sx * 0.38, 0.73, 6.22), glow, rot=(0, 0, sx * 19), emit=7.0, rough=0.3, bevel=0.04)
+        k.box((0.54, 0.08, 0.30), (sx * 0.38, 0.69, 6.22), accent, rot=(0, 0, sx * 19), emit=2.2, rough=0.3, bevel=0.03)
+    for i, (gx, gz, ga) in enumerate(((-0.34, 5.72, -22), (-0.12, 5.64, 18), (0.12, 5.64, -18), (0.34, 5.72, 22))):
+        k.box((0.30, 0.09, 0.11), (gx, 0.73, gz), accent, rot=(0, 0, ga), emit=4.0, rough=0.3, bevel=0.03)
+    # long arms on pivot empties (mimic_arm_L/R) ending in splayed three-fingered claws past the knees
+    for sx, nm in ((-1, "L"), (1, "R")):
+        piv = bpy.data.objects.new("mimic_arm_" + nm, None)
+        bpy.context.scene.collection.objects.link(piv)
+        piv.parent = k.root
+        piv.location = (sx * 1.42, 0.0, 4.95)
+        parts = [k.sphere(0.34, (0, 0, 0), edge, rough=0.85),
+                 k.box((0.52, 0.56, 2.05), (sx * 0.10, 0.0, -1.05), body, rot=(0, sx * 6, 0), rough=0.85, bevel=0.10),
+                 k.sphere(0.27, (sx * 0.20, 0.0, -2.08), edge, rough=0.85),
+                 k.box((0.46, 0.50, 2.15), (sx * 0.30, 0.12, -3.22), body, rot=(8, sx * 5, 0), rough=0.85, bevel=0.10),
+                 k.sphere(0.24, (sx * 0.36, 0.38, -4.36), edge, rough=0.85)]
+        wx, wy, wz = sx * 0.36, 0.40, -4.46
+        for j, off in enumerate((-0.25, 0.0, 0.25)):
+            parts.append(k.box((0.15, 0.19, 0.95), (wx + off, wy + 0.05, wz - 0.42), edge,
+                               rot=(14, -off * 70, 0), rough=0.8, bevel=0.04))
+            parts.append(k.box((0.11, 0.14, 0.72), (wx + off * 1.35, wy + 0.22, wz - 1.02), body,
+                               rot=(34, -off * 95, 0), rough=0.8, bevel=0.03))
+        for o in parts:
+            loc = o.location.copy()
+            o.parent = piv
+            o.location = loc
+        piv.rotation_euler = (math.radians(2), math.radians(sx * 4), 0)
+
+
+def _build_fog_entity(k, arg=None):
+    """Towering faceless void-charcoal (#080A0D) silhouette: slender legs and body, a blank rectangular prism
+    head with two glowing white (#FFFFFF) / cyan-halo (#00F0FF) pinpoint eyes, and elongated spindly crane-claw
+    arms on pivot empties (fog_arm_L/R) whose talons reach almost to the ground (~9 tall at scale 1)."""
+    import bpy
+    void, void2 = "#080A0D", "#0C0F14"
+    cyan = "#00F0FF"
+    for sx in (-1, 1):                                                                  # long thin legs
+        k.box((0.40, 0.46, 3.3), (sx * 0.34, 0.0, 1.65), void, rough=0.75, bevel=0.10)
+        k.box((0.50, 0.85, 0.22), (sx * 0.34, 0.16, 0.11), void2, rough=0.75, bevel=0.08)
+    k.box((1.05, 0.62, 0.5), (0.0, 0.0, 3.42), void2, rough=0.75, bevel=0.12)            # narrow hips
+    k.box((1.02, 0.58, 1.25), (0.0, 0.0, 4.18), void, rough=0.75, bevel=0.12)             # waist
+    k.box((1.55, 0.82, 1.85), (0.0, 0.02, 5.72), void, rot=(3, 0, 0), rough=0.75, bevel=0.16)   # ribcage
+    k.box((2.05, 0.72, 0.42), (0.0, 0.0, 6.58), void2, rough=0.75, bevel=0.14)            # shoulder bar
+    k.box((0.46, 0.46, 0.34), (0.0, 0.0, 6.86), void, rough=0.75, bevel=0.08)             # neck
+    # faceless rectangular prism head
+    k.box((1.06, 0.96, 2.05), (0.0, 0.02, 7.98), void, rot=(2, -3, 3), rough=0.7, bevel=0.16)
+    # pinpoint eyes: white #FFFFFF cores sitting inside small cyan #00F0FF emission halos
+    for sx in (-1, 1):
+        k.sphere(0.155, (sx * 0.26, 0.49, 8.36), cyan, scale=(1.0, 0.32, 1.0), emit=5.0, rough=0.3)
+        k.sphere(0.070, (sx * 0.26, 0.535, 8.36), "#FFFFFF", scale=(1.0, 0.42, 1.0), emit=14.0, rough=0.2)
+    # elongated spindly crane-claw arms on pivots, reaching from the shoulders almost to the ground
+    for sx, nm in ((-1, "L"), (1, "R")):
+        piv = bpy.data.objects.new("fog_arm_" + nm, None)
+        bpy.context.scene.collection.objects.link(piv)
+        piv.parent = k.root
+        piv.location = (sx * 0.96, 0.0, 6.48)
+        parts = [k.sphere(0.30, (0, 0, 0), void2, rough=0.75),
+                 k.box((0.29, 0.29, 3.25), (sx * 0.18, 0.04, -1.55), void, rot=(0, sx * 7, 0), rough=0.75, bevel=0.07),
+                 k.sphere(0.24, (sx * 0.33, 0.04, -3.16), void2, rough=0.75),
+                 k.box((0.25, 0.25, 3.35), (sx * 0.43, 0.24, -4.64), void, rot=(10, sx * 4, 0), rough=0.75, bevel=0.06),
+                 k.sphere(0.21, (sx * 0.48, 0.56, -6.20), void2, rough=0.75)]
+        wx, wy, wz = sx * 0.48, 0.58, -6.28
+        # three long curling crane-claw talons + an opposing hook thumb
+        for off, fan in ((-0.20, 34), (0.20, -34)):
+            parts.append(k.box((0.15, 0.17, 1.15), (wx + off * 0.65, wy, wz - 0.48), void,
+                               rot=(12, fan, 0), rough=0.75, bevel=0.04))
+            parts.append(k.box((0.10, 0.12, 0.92), (wx + off * 1.05, wy + 0.22, wz - 1.22), void2,
+                               rot=(30, fan * 1.15, 0), rough=0.75, bevel=0.03))
+        parts.append(k.box((0.14, 0.16, 1.25), (wx, wy + 0.18, wz - 0.52), void2,
+                           rot=(-16, 0, 0), rough=0.75, bevel=0.04))
+        parts.append(k.box((0.09, 0.11, 0.95), (wx, wy + 0.16, wz - 1.35), void,
+                           rot=(-46, 0, 0), rough=0.75, bevel=0.03))
+        for o in parts:
+            loc = o.location.copy()
+            o.parent = piv
+            o.location = loc
+        piv.rotation_euler = (math.radians(3), math.radians(sx * 4), 0)
+
+
 def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     style, _, arg = str(style_spec).partition(":")
     k = proplib.Kit("bug_" + style)
@@ -212,6 +313,10 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     elif style == "gatekeeper":                      # "gatekeeper", "gatekeeper:reach", "gatekeeper:wide:red"
         opts = arg.split(":") if arg else []
         gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)
+    elif style == "shadow_mimic":
+        _build_shadow_mimic(k, arg)
+    elif style == "fog_entity":
+        _build_fog_entity(k, arg)
     else:
         raise ValueError("unknown creature style %r" % style_spec)
     k.root.location = loc

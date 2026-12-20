@@ -91,9 +91,18 @@ LOOKS["dusk"] = dict(          # sunset: orange-pink sky, low warm sun, long sha
     clouds=[(0.5, "#d9879a"), (0.75, "#ffd2a8")])
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
+LOOKS["town_night"] = dict(    # small town main street after dark: midnight navy sky, cold moon, #0A101A fog,
+    exposure=0.12, sat=1.06, contrast=0.09, lift=(0.004, 0.005, 0.011),    # warm windows and amber streetlights
+    bloom=0.55, bloom_threshold=0.82, bloom_size=0.62,
+    haze=dict(color="#0A101A", start=18.0, scale=62.0, max=0.80),
+    dof=((18.0, 1.5), (10.0, 6.0), (5.5, 10.0)),
+    sun=dict(energy=1.15, elev=46.0, az=34.0, color="#9db2ea", angle=3.0),
+    ambient=dict(color="#2c3858", strength=0.52),
+    sky=[(0.0, "#0b1524"), (0.08, "#060b16"), (0.35, "#04070F"), (1.0, "#04070F")],
+    night=True)
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
             "school_hall": "hall", "school_hall_night": "hall_night", "cafeteria": "hall", "bedroom": "room",
-            "park": "day", "school_front": "day"}
+            "park": "day", "school_front": "day", "town_street": "town_night", "town_street_night": "town_night"}
 
 
 def look_for(set_name, override=None):
@@ -553,7 +562,7 @@ def sky(scene, kind, lk):
     L(py, comb.inputs["Y"])
     dome = comb.outputs[0]
     if kind == "night":
-        col = ramp(z, [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
+        col = ramp(z, lk.get("sky") or [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
         # big sparse grey 4-point stars + a few small dots
         rot = nt.nodes.new("ShaderNodeVectorRotate")
         rot.rotation_type = "Z_AXIS"
@@ -1019,6 +1028,385 @@ def _driveway_set(rng):
     T.build()
 
 
+# ------------------------------------------------------------------ town street (night)
+
+
+def _rbox(B, center, size, material, rx=0.0, ry=0.0, rz=0.0):
+    """Box rotated by Euler degrees (X then Y then Z), merged into a Batch (Batch.box only does yaw)."""
+    cx, cy, cz = center
+    sx, sy, sz = size[0] / 2, size[1] / 2, size[2] / 2
+    cr, sr = math.cos(math.radians(rx)), math.sin(math.radians(rx))
+    cp, sp = math.cos(math.radians(ry)), math.sin(math.radians(ry))
+    cw, sw = math.cos(math.radians(rz)), math.sin(math.radians(rz))
+    vs, fs = B.parts.setdefault(material, ([], []))
+    o = len(vs)
+    for (x, y, z) in ((-sx, -sy, -sz), (sx, -sy, -sz), (sx, sy, -sz), (-sx, sy, -sz),
+                      (-sx, -sy, sz), (sx, -sy, sz), (sx, sy, sz), (-sx, sy, sz)):
+        y1, z1 = y * cr - z * sr, y * sr + z * cr
+        x2, z2 = x * cp + z1 * sp, -x * sp + z1 * cp
+        vs.append((cx + x2 * cw - y1 * sw, cy + x2 * sw + y1 * cw, cz + z2))
+    for f in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
+        fs.append(tuple(o + i for i in f))
+
+
+def _frustum(B, center, r0, r1, length, material, axis="x", sides=24):
+    """Cylinder/cone/frustum along an axis (x, y or z), centred on center: dials, clock hands hubs, horns."""
+    cx, cy, cz = center
+    vs, fs = B.parts.setdefault(material, ([], []))
+    o = len(vs)
+    half = length / 2.0
+
+    def pt(side, r, a):
+        u, v = r * math.cos(a), r * math.sin(a)
+        if axis == "x":
+            return (cx + side * half, cy + u, cz + v)
+        if axis == "y":
+            return (cx + u, cy + side * half, cz + v)
+        return (cx + u, cy + v, cz + side * half)
+
+    for side in (-1, 1):
+        for k in range(sides):
+            vs.append(pt(side, r0 if side < 0 else r1, 2 * math.pi * k / sides))
+    for k in range(sides):
+        k2 = (k + 1) % sides
+        fs.append((o + k, o + sides + k, o + sides + k2, o + k2))          # side
+    fs.append(tuple(o + k for k in range(sides)))                          # -cap
+    fs.append(tuple(o + sides + k for k in reversed(range(sides))))        # +cap
+
+
+def _town_house(B, cx, front_y, w, d, h, wall, door_mat, trim, roof_mat, win_glow, rng,
+                rise=None, detailed=True, awning=None, door_x=0.0, brass=None):
+    """Suburban house facing +y with a gable roof, glowing warm windows and a dark oak/maroon door."""
+    yc = front_y - d / 2.0
+    B.box((cx, yc, h / 2.0), (w, d, h), wall)
+    rise = rise or (w * 0.30)
+    ov = 0.45
+    xL, xR = cx - w / 2 - ov, cx + w / 2 + ov
+    yF, yB = front_y + ov, front_y - d - ov
+    ridge = front_y - d / 2.0
+    top = h
+    p = B.parts
+    rm = p.setdefault(roof_mat, ([], []))
+    o = len(rm[0])
+    rm[0].extend([(xL, yF, top), (xR, yF, top), (xR, ridge, top + rise), (xL, ridge, top + rise),
+                  (xR, yB, top), (xL, yB, top), (xL, ridge, top + rise), (xR, ridge, top + rise)])
+    rm[1].extend([(o + 0, o + 3, o + 2, o + 1), (o + 4, o + 7, o + 6, o + 5)])
+    wm = p.setdefault(wall, ([], []))
+    o = len(wm[0])
+    for sx, order in ((-1, (0, 1, 2)), (1, (0, 2, 1))):
+        xs = cx + sx * w / 2.0
+        base = len(wm[0])
+        wm[0].extend([(xs, front_y, top), (xs, front_y - d, top), (xs, ridge, top + rise)])
+        a, b, c = order
+        wm[1].append((base + a, base + b, base + c))
+    # chimney, fascia, door, windows
+    cxm = cx + w * 0.28
+    B.box((cxm, front_y - d * 0.62, h + rise * 0.72), (0.9, 0.9, 2.6), wall)
+    B.box((cxm, front_y - d * 0.62, h + rise * 0.72 + 1.36), (1.05, 1.05, 0.22), trim)
+    B.box((cx, front_y + 0.08, h - 0.18), (w + 0.5, 0.35, 0.34), trim)
+    if detailed:
+        dx = cx + door_x
+        B.box((dx, front_y + 0.05, 1.95), (2.35, 0.14, 3.7), trim)
+        B.box((dx, front_y + 0.12, 1.78), (1.85, 0.18, 3.4), door_mat)
+        B.box((dx + 0.62, front_y + 0.23, 1.85), (0.15, 0.10, 0.15), brass or trim)      # brass knob
+        B.box((dx, front_y + 0.06, 4.15), (1.5, 0.12, 0.24), trim)                         # lintel
+        B.box((dx, front_y + 0.62, 0.15), (2.6, 1.3, 0.28), trim)                          # front step
+        for wx in (cx - w * 0.29, cx + w * 0.29):
+            B.box((wx, front_y + 0.04, 4.75), (2.35, 0.12, 2.5), trim)                     # frame
+            B.box((wx, front_y + 0.13, 4.75), (1.95, 0.14, 2.1), win_glow)                 # warm glowing glass
+            B.box((wx, front_y + 0.22, 4.75), (0.10, 0.08, 2.1), trim)                     # mullion
+            B.box((wx, front_y + 0.22, 4.75), (1.95, 0.08, 0.10), trim)
+            B.box((wx, front_y + 0.18, 3.42), (2.5, 0.34, 0.16), trim)                     # sill
+        # a gable window up in the loft
+        B.box((cx, front_y + 0.1, h + rise * 0.42), (1.15, 0.12, 1.15), trim)
+        B.box((cx, front_y + 0.18, h + rise * 0.42), (0.88, 0.12, 0.88), win_glow)
+        # a side window on each flank so other camera angles are not dead walls
+        for sx in (-1, 1):
+            B.box((cx + sx * (w / 2.0 + 0.05), yc, 4.75), (0.12, 2.05, 2.3), trim)
+            B.box((cx + sx * (w / 2.0 + 0.12), yc, 4.75), (0.12, 1.7, 1.95), win_glow)
+        if awning:
+            B.box((dx, front_y + 0.55, 3.75), (2.8, 1.3, 0.14), awning)
+    else:                                                                                   # distant houses: simple glow
+        for wx in (cx - w * 0.27, cx + w * 0.27):
+            B.box((wx, front_y + 0.08, 4.6), (1.9, 0.12, 1.9), win_glow)
+        B.box((cx, front_y + 0.08, 1.7), (1.7, 0.12, 3.2), door_mat)
+
+
+def _picket_fence(B, x0, x1, y, mat):
+    """White picket fence along x at y (posts, two rails, slim pointed pickets)."""
+    L = x1 - x0
+    if L <= 0.2:
+        return
+    B.box(((x0 + x1) / 2, y, 0.34), (L, 0.10, 0.12), mat)
+    B.box(((x0 + x1) / 2, y, 0.98), (L, 0.10, 0.12), mat)
+    n = max(1, int(round(L / 0.30)))
+    for i in range(n + 1):
+        px = x0 + i * L / n
+        B.box((px, y, 0.68), (0.14, 0.07, 1.22), mat)
+    B.box((x0, y, 0.78), (0.24, 0.16, 1.56), mat)
+    B.box((x1, y, 0.78), (0.24, 0.16, 1.56), mat)
+
+
+def _town_lamp(B, x, y, arm, metal, bulb_mat, cone_mat, energy=620.0):
+    """6.5m gooseneck streetlight: pole, curved neck, amber bulb, translucent cone and a warm point light."""
+    B.box((x, y, 0.26), (0.62, 0.62, 0.52), metal)
+    B.box((x, y, 3.30), (0.24, 0.24, 6.1), metal)
+    _rbox(B, (x, y + arm * 0.28, 6.25), (0.20, 0.20, 1.15), metal, rx=-34.0 * arm)
+    _rbox(B, (x, y + arm * 0.83, 6.62), (0.19, 0.19, 1.05), metal, rx=-72.0 * arm)
+    hx, hy, hz = x, y + arm * 1.52, 6.60
+    _rbox(B, (hx, hy, hz + 0.10), (0.72, 1.02, 0.28), metal)
+    B.box((hx, hy, hz - 0.08), (0.55, 0.82, 0.14), bulb_mat)                         # glowing amber lens
+    B.cone((hx, hy, 0.12), 2.75, 0.20, 6.28, cone_mat, sides=18)                     # amber pool / light shaft
+    point((hx, hy, 6.1), "#FFAE42", energy, 1.3)
+
+
+def _town_bench(B, x, y, yaw, wood, metal):
+    """Park bench (facing +y before yaw): wooden slats on dark iron legs."""
+    c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    def wp(lx, ly, z):
+        return (x + lx * c - ly * s, y + lx * s + ly * c, z)
+    for lx in (-0.95, 0.95):
+        B.box(wp(lx, 0.0, 0.26), (0.12, 0.62, 0.52), metal, yaw)
+        B.box(wp(lx, -0.28, 0.62), (0.12, 0.12, 0.98), metal, yaw)
+    for ly in (-0.22, 0.03, 0.28):
+        B.box(wp(0.0, ly, 0.54), (2.35, 0.20, 0.10), wood, yaw)
+    for z in (0.86, 1.14):
+        _rbox(B, wp(0.0, -0.36, z), (2.35, 0.09, 0.22), wood, rx=-10.0, rz=yaw)
+    for lx in (-1.12, 1.12):
+        B.box(wp(lx, -0.02, 0.55), (0.13, 0.70, 0.09), wood, yaw)
+
+
+def _town_planter(B, x, y, w, d, stone, soil, shrub, rng):
+    """Raised planter box with soil and low shrubs (keeps the plaza edges green)."""
+    B.box((x, y, 0.48), (w, d, 0.92), stone)
+    B.box((x, y, 0.97), (w + 0.16, d + 0.16, 0.14), stone)
+    B.box((x, y, 1.01), (w - 0.26, d - 0.26, 0.08), soil)
+    for i in range(4):
+        dx = rng.uniform(-w * 0.30, w * 0.30)
+        dy = rng.uniform(-d * 0.20, d * 0.20)
+        B.cone((x + dx, y + dy, 1.02), rng.uniform(0.32, 0.46), 0.0, rng.uniform(0.55, 0.88), shrub,
+               sides=6, rot=rng.uniform(0, 3))
+
+
+def _town_clock_tower(B, tx, ty, mats, energy=0.0):
+    """Aged terracotta brick clock tower: 3-tier concrete plinth, 15m brick shaft with limestone quoins,
+    3.2m clock head, 4 emissive cream dials, 4 siren megaphone horns and a copper pyramid roof."""
+    brick, stone, copper, concrete, dial, horn = (mats[k] for k in ("brick", "stone", "copper", "concrete",
+                                                                     "dial", "horn"))
+    # 3-tier concrete plinth (#3A3D40)
+    for size, z0, hgt in ((7.4, 0.02, 0.72), (6.3, 0.74, 0.66), (5.2, 1.40, 0.66)):
+        B.box((tx, ty, z0 + hgt / 2), (size, size, hgt), concrete)
+    # 15m terracotta brick shaft, z 2.06 .. 17.06
+    shaft0, shaft1, half = 2.06, 17.06, 2.15
+    B.box((tx, ty, (shaft0 + shaft1) / 2), (half * 2, half * 2, shaft1 - shaft0), brick)
+    # limestone quoins up the four corners, alternating long/short blocks
+    z, k = shaft0 + 0.28, 0
+    while z < shaft1 - 0.3:
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                if k % 2 == 0:
+                    B.box((tx + sx * (half - 0.16), ty + sy * (half + 0.03), z), (0.86, 0.34, 0.54), stone)
+                else:
+                    B.box((tx + sx * (half + 0.03), ty + sy * (half - 0.16), z), (0.34, 0.86, 0.54), stone)
+        z += 0.92
+        k += 1
+    # narrow lancet windows on the shaft (limestone surround, dark glass), two storeys
+    for wz in (7.6, 12.6):
+        for axis in ("x", "y"):
+            for sgn in (-1, 1):
+                if axis == "y":
+                    B.box((tx, ty + sgn * (half + 0.04), wz), (1.55, 0.16, 2.45), stone)
+                    B.box((tx, ty + sgn * (half + 0.10), wz), (1.15, 0.14, 2.05), mats["glass"])
+                else:
+                    B.box((tx + sgn * (half + 0.04), ty, wz), (0.16, 1.55, 2.45), stone)
+                    B.box((tx + sgn * (half + 0.10), ty, wz), (0.14, 1.15, 2.05), mats["glass"])
+    # stone cornice at the top of the shaft
+    B.box((tx, ty, shaft1 + 0.14), (half * 2 + 0.72, half * 2 + 0.72, 0.32), stone)
+    # 3.2m clock head, z 17.20 .. 20.40, slightly wider (5.2 square)
+    head0, head1, hh = 17.20, 20.40, 2.60
+    B.box((tx, ty, (head0 + head1) / 2), (hh * 2, hh * 2, head1 - head0), brick)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            B.box((tx + sx * (hh - 0.12), ty + sy * (hh - 0.12), (head0 + head1) / 2),
+                  (0.62, 0.62, head1 - head0), stone)
+    B.box((tx, ty, head0 + 0.10), (hh * 2 + 0.34, hh * 2 + 0.34, 0.24), stone)
+    B.box((tx, ty, head1 + 0.12), (hh * 2 + 0.52, hh * 2 + 0.52, 0.30), stone)
+    # 4 emissive cream clock dials (#EFE8D0) with dark hands
+    dz, dr = 18.45, 1.08
+    face = hh + 0.04
+    for axis, sgn in (("y", 1), ("y", -1), ("x", 1), ("x", -1)):
+        if axis == "y":
+            c = (tx, ty + sgn * face, dz)
+        else:
+            c = (tx + sgn * face, ty, dz)
+        _frustum(B, c, dr, dr, 0.16, dial, axis, sides=32)
+        # dark hands pointing to about 10:10, slightly proud of the dial
+        if axis == "y":
+            hy = ty + sgn * (face + 0.12)
+            B.box((tx, hy, dz + 0.30), (0.12, 0.07, 0.82), horn)
+            B.box((tx + sgn * 0.24, hy, dz + 0.02), (0.58, 0.07, 0.12), horn)
+            B.box((tx, hy, dz), (0.19, 0.09, 0.19), horn)
+        else:
+            hx = tx + sgn * (face + 0.12)
+            B.box((hx, ty, dz + 0.30), (0.07, 0.12, 0.82), horn)
+            B.box((hx, ty - sgn * 0.24, dz + 0.02), (0.07, 0.58, 0.12), horn)
+            B.box((hx, ty, dz), (0.09, 0.19, 0.19), horn)
+    # 4 siren megaphone horns (#1E2022), one pointing out of each face (proud of the roof overhang)
+    hz = 19.80
+    for axis, sgn in (("y", 1), ("y", -1), ("x", 1), ("x", -1)):
+        r0, r1 = (0.14, 0.50) if sgn > 0 else (0.50, 0.14)
+        if axis == "y":
+            _frustum(B, (tx, ty + sgn * (hh + 0.68), hz), r0, r1, 1.36, horn, "y", sides=14)
+            B.box((tx, ty + sgn * (hh + 0.09), hz), (0.52, 0.20, 0.52), horn)
+        else:
+            _frustum(B, (tx + sgn * (hh + 0.68), ty, hz), r0, r1, 1.36, horn, "x", sides=14)
+            B.box((tx + sgn * (hh + 0.09), ty, hz), (0.20, 0.52, 0.52), horn)
+    # copper pyramid roof (#2B3E42) with a small finial
+    roof0 = head1 + 0.28
+    B.cone((tx, ty, roof0), 6.9 / 2 * math.sqrt(2), 0.0, 3.3, copper, sides=4, rot=math.pi / 4)
+    B.box((tx, ty, roof0 + 0.10), (7.0, 7.0, 0.20), copper)
+    _frustum(B, (tx, ty, roof0 + 3.5), 0.11, 0.04, 0.9, copper, "z", sides=10)
+
+
+def _town_street_set(rng, lk, night=True):
+    """Main Street and the clock-tower plaza: cobblestone square around the origin, wet asphalt road,
+    far sidewalk with white picket fences, glowing suburban houses and pines, amber gooseneck streetlights."""
+    # materials
+    brick = _brick_mat("town_brick", c1="#4A3B32", c2="#3E332C", mortar="#68594C", scale=1.35)
+    stone = mat("town_limestone", "#C8C2B7", 0.82)
+    copper = mat("town_copper", "#2B3E42", 0.55)
+    concrete = mat("town_plinth", "#3A3D40", 0.85)
+    dial = emit_mat("town_dial", "#EFE8D0", 1.5)
+    horn = mat("town_horn", "#1E2022", 0.55)
+    glass = mat("town_glass_dark", "#161B24", 0.25)
+    cobble = _noise_mat("town_cobble", "#757370", "#605E5C", scale=60.0, rough=0.82,
+                        speck="#504E4C", speck_scale=150.0, bump=0.6)
+    road = tex_mat("town_road", "asphalt", tile=9.0, tint="#1E2024", tint_mix=0.88, bright=0.62,
+                   rough=0.24, normal=0.55)                                      # wet asphalt sheen
+    yellow = mat("town_line_yellow", "#D4A017", 0.55)
+    curb = mat("town_line_white", "#DCDCDC", 0.65)
+    sidewalk = concrete_mat("town_sidewalk", "#6E7276")
+    lawn = _noise_mat("town_lawn", "#20331F", "#182A1A", scale=40.0, rough=0.95, bump=0.25)
+    roof = _noise_mat("town_roof", "#2B3038", "#22262C", scale=75.0, rough=0.92, bump=0.2)
+    trim = mat("town_trim", "#D8D4CA", 0.7)
+    door_oak = mat("town_door_oak", "#3B2416", 0.6)
+    door_maroon = mat("town_door_maroon", "#5A1F26", 0.6)
+    win_glow = emit_mat("town_window", "#FF9820", 2.4)
+    picket = mat("town_picket", "#E5E5E5", 0.75)
+    pine_leaf = mat("town_pine", "#1E331B", 0.9)
+    pine_trunk = mat("town_pine_trunk", "#30241C", 0.9)
+    lamp_metal = mat("town_lamp", "#1A1C1E", 0.42, spec=0.5)
+    lamp_bulb = emit_mat("town_bulb", "#FFAE42", 9.0)
+    lamp_cone = emit_mat("town_cone", "#FFAE42", 0.9, alpha=0.09)
+    wood = mat("town_bench_wood", "#6B4A2E", 0.7)
+    iron = mat("town_bench_iron", "#1E2022", 0.5)
+    planter_stone = mat("town_planter", "#44474A", 0.85)
+    soil = mat("town_soil", "#2B2119", 0.95)
+    shrub = mat("town_shrub", "#243E22", 0.9)
+    house_blue = mat("town_house_blue", "#4A6B82", 0.85)        # powder blue
+    house_sage = mat("town_house_sage", "#5D7565", 0.85)        # sage green
+    house_cream = mat("town_house_cream", "#C4BAA9", 0.85)      # warm cream
+    house_dim = mat("town_house_dim", "#3F4E5C", 0.85)
+    brass = mat("town_brass", "#C9A24A", 0.35, spec=0.6)
+
+    # ground: dark lawn everywhere, then road, sidewalks and plaza laid on top
+    plane("town_lawn", -260, -140, 260, 120, -0.02, lawn)
+    plane("town_road", -180, -14, 180, -6, 0.02, road)                              # 8m wet asphalt street
+    G = Batch("town_ground")
+    # dashed yellow centre line + white curb lines on the road
+    x = -140.0
+    while x < 140.0:
+        G.box((x, -10.0, 0.06), (2.3, 0.22, 0.03), yellow)
+        x += 4.0
+    G.box((0.0, -13.78, 0.06), (360.0, 0.18, 0.03), curb)
+    G.box((0.0, -6.22, 0.06), (360.0, 0.18, 0.03), curb)
+    # 2.5m concrete sidewalks on both sides of the road
+    G.box((0.0, -4.75, 0.06), (360.0, 2.5, 0.12), sidewalk)                         # near side
+    G.box((0.0, -15.25, 0.06), (360.0, 2.5, 0.12), sidewalk)                        # far side
+    G.build()
+    plane("town_plaza", -27.0, -3.5, 27.0, 24.0, 0.05, cobble)                      # cobblestone plaza (#757370)
+
+    # ---- clock tower on the plaza, screen-left of the default camera (x > 0)
+    tx, ty = 17.5, 1.5
+    tower_mats = dict(brick=brick, stone=stone, copper=copper, concrete=concrete, dial=dial, horn=horn, glass=glass)
+    T = Batch("town_clock_tower")
+    _town_clock_tower(T, tx, ty, tower_mats)
+    T.build()
+
+    # ---- houses across the street (fronts at y = -19 facing the camera / plaza)
+    H = Batch("town_houses")
+    front = -19.0
+    houses = [
+        # cx, front, w, d, h, wall, door, rise, detailed, awning
+        (-17.0, front, 11.0, 9.0, 7.8, house_blue, door_maroon, 3.6, True, None),
+        (0.0, front, 12.0, 9.5, 8.2, house_sage, door_oak, 3.9, True, None),
+        (17.0, front, 11.0, 9.0, 7.6, house_cream, door_maroon, 3.5, True, None),
+        (-34.5, front + 1.0, 10.5, 9.0, 7.4, house_sage, door_oak, 3.4, False, None),
+        (34.5, front + 1.0, 10.5, 9.0, 7.4, house_blue, door_maroon, 3.4, False, None),
+        (-52.0, front - 1.0, 12.0, 9.5, 8.0, house_cream, door_oak, 3.8, False, None),
+        (52.0, front - 1.0, 12.0, 9.5, 8.0, house_dim, door_maroon, 3.8, False, None),
+        (-24.0, -37.0, 12.0, 9.0, 8.8, house_dim, door_oak, 3.9, False, None),
+        (6.0, -38.0, 13.0, 9.0, 9.2, house_blue, door_maroon, 4.1, False, None),
+        (34.0, -37.0, 12.0, 9.0, 8.6, house_cream, door_oak, 3.8, False, None),
+        (-60.0, -35.0, 13.0, 9.0, 8.8, house_sage, door_oak, 4.0, False, None),
+        (64.0, -35.0, 13.0, 9.0, 8.8, house_blue, door_maroon, 4.0, False, None),
+    ]
+    for cx, fy, w, d, h, wall, door, rise, detailed, awn in houses:
+        _town_house(H, cx, fy, w, d, h, wall, door, trim, roof, win_glow, rng,
+                    rise=rise, detailed=detailed, awning=awn, brass=brass)
+    H.build()
+
+    # front paths from each main door to the far sidewalk
+    P = Batch("town_paths")
+    for cx in (-17.0, 0.0, 17.0, -34.5, 34.5):
+        P.box((cx, -17.75, 0.07), (1.75, 2.5, 0.09), sidewalk)
+    P.build()
+
+    # ---- white picket fences in front of the three main houses (with door gaps)
+    F = Batch("town_fences")
+    for cx, w in ((-17.0, 11.0), (0.0, 12.0), (17.0, 11.0)):
+        _picket_fence(F, cx - w / 2, cx - 1.45, -17.15, picket)
+        _picket_fence(F, cx + 1.45, cx + w / 2, -17.15, picket)
+    F.build()
+
+    # ---- streetlights: 4 on the near sidewalk, 2 on the far sidewalk
+    L = Batch("town_lamps")
+    for lx, ly, arm in ((-24.0, -4.75, -1), (-8.0, -4.75, -1), (8.0, -4.75, -1), (24.0, -4.75, -1),
+                        (-27.0, -15.25, 1), (27.0, -15.25, 1)):
+        _town_lamp(L, lx, ly, arm, lamp_metal, lamp_bulb, lamp_cone)
+    L.build()
+
+    # ---- plaza furniture: benches and planters around the acting area
+    X = Batch("town_plaza_props")
+    _town_bench(X, -20.0, 5.0, 20.0, wood, iron)
+    _town_bench(X, 20.0, 9.5, -25.0, wood, iron)
+    _town_bench(X, 0.0, 15.0, 180.0, wood, iron)
+    _town_planter(X, -21.5, 12.0, 2.8, 1.2, planter_stone, soil, shrub, rng)
+    _town_planter(X, 21.5, 15.5, 2.8, 1.2, planter_stone, soil, shrub, rng)
+    _town_planter(X, -10.0, 15.5, 3.2, 1.2, planter_stone, soil, shrub, rng)
+    _town_planter(X, 10.0, 16.5, 3.2, 1.2, planter_stone, soil, shrub, rng)
+    X.build()
+
+    # ---- pine trees: between/behind the houses and a dark tree line in the fog all round
+    TT = Batch("town_pines")
+    near = [(-29.0, -22.0, 1.7), (-25.5, -20.5, 1.25), (-8.6, -22.5, 1.45), (8.7, -22.5, 1.5),
+            (25.5, -21.0, 1.35), (29.5, -23.0, 1.8), (-43.0, -20.0, 1.7), (43.0, -21.0, 1.8),
+            (-41.0, -10.0, 1.5), (41.0, -9.0, 1.6), (-36.0, 14.0, 1.6), (36.0, 14.0, 1.7),
+            (-45.0, 16.0, 1.9), (45.0, 16.0, 1.8), (-30.0, -43.0, 2.2), (-8.0, -43.0, 2.1),
+            (22.0, -44.0, 2.3), (46.0, -42.0, 2.2), (-58.0, -42.0, 2.4), (66.0, -42.0, 2.4),
+            (0.0, -58.0, 2.6), (-26.0, -60.0, 2.8), (24.0, -59.0, 2.7)]
+    for x, y, s in near:
+        lowpoly_pine(TT, x, y, s, pine_leaf, pine_trunk, rot=rng.uniform(0, 1))
+    for i in range(40):
+        a = rng.uniform(0, 2 * math.pi)
+        r = rng.uniform(55.0, 120.0)
+        px, py = math.cos(a) * r, math.sin(a) * r
+        if -40 < px < 40 and 26 < py < 55:          # keep the view in front of the plaza open
+            continue
+        lowpoly_pine(TT, px, py, rng.uniform(2.0, 3.4), pine_leaf, pine_trunk, rot=rng.uniform(0, 1))
+    TT.build()
+
+
 SCHOOL_SETS = ("school_hall", "cafeteria", "bedroom", "park", "school_front")
 
 
@@ -1033,6 +1421,8 @@ def build(name, scene, look=None):
     base = name[:-6] if name.endswith("_night") and name != "baseplate_night" else name
     if base == "driveway":
         _driveway_set(rng)
+    elif base == "town_street":
+        _town_street_set(rng, lk, night)
     elif base in SCHOOL_SETS:
         import sets_school
         sets_school.build(base, rng, lk)

@@ -484,13 +484,21 @@ def build_compositor(lk):
         cur = bc.outputs["Image"]
     lift = lk.get("lift") or (0, 0, 0)
     if any(abs(v) > 1e-4 for v in lift):
-        mx = N.new("ShaderNodeMix")
-        mx.data_type = "RGBA"
-        mx.blend_type = "ADD"
-        mx.inputs[0].default_value = 1.0
-        L(cur, mx.inputs[6])
-        mx.inputs[7].default_value = (lift[0], lift[1], lift[2], 1.0)
-        cur = mx.outputs[2]
+        if bpy.app.version < (5, 0, 0):          # Blender 4.2 LTS compositor has no ShaderNodeMix; use MixRGB
+            mx = N.new("CompositorNodeMixRGB")
+            mx.blend_type = "ADD"
+            mx.inputs[0].default_value = 1.0
+            L(cur, mx.inputs[1])
+            mx.inputs[2].default_value = (lift[0], lift[1], lift[2], 1.0)
+            cur = mx.outputs[0]
+        else:
+            mx = N.new("ShaderNodeMix")
+            mx.data_type = "RGBA"
+            mx.blend_type = "ADD"
+            mx.inputs[0].default_value = 1.0
+            L(cur, mx.inputs[6])
+            mx.inputs[7].default_value = (lift[0], lift[1], lift[2], 1.0)
+            cur = mx.outputs[2]
     back = N.new("CompositorNodeConvertColorSpace")
     back.from_color_space, back.to_color_space = "sRGB", "Linear Rec.709"
     L(cur, back.inputs["Image"])
