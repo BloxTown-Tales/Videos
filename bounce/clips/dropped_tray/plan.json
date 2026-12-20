@@ -143,13 +143,39 @@
           "do": "hold",
           "item": "tray",
           "at": "w0",
-          "until": "w4"
+          "until": "w2"
         },
         {
           "who": "principal",
-          "do": "face",
+          "do": "pose",
+          "at": "w2",
+          "face": "worried",
+          "pose": {
+            "torso.pitch": 22,
+            "head.nod": 18,
+            "larm.swing": 55,
+            "larm.raise": 18,
+            "larm.twist": -10,
+            "rarm.swing": 55,
+            "rarm.raise": 18,
+            "rarm.twist": -10
+          }
+        },
+        {
+          "who": "principal",
+          "do": "pose",
+          "at": "w4",
           "face": "shock",
-          "at": "w4"
+          "pose": {
+            "torso.pitch": -8,
+            "head.nod": -10,
+            "larm.swing": 35,
+            "larm.raise": 30,
+            "larm.twist": 0,
+            "rarm.swing": 35,
+            "rarm.raise": 30,
+            "rarm.twist": 0
+          }
         },
         {
           "who": "principal",
@@ -168,13 +194,13 @@
           "name": "tray",
           "pos": [
             0,
-            2.95,
-            0.07
+            2.32,
+            3.18
           ],
-          "show": "w4",
+          "show": "w2",
           "path": [
             [
-              "w0+0.76",
+              "w2",
               0,
               2.32,
               0,
@@ -182,17 +208,41 @@
               0
             ],
             [
-              "w0+0.88",
-              0,
-              2.55,
-              8,
-              1.75,
-              10
+              "w2+0.12",
+              0.18,
+              2.25,
+              -12,
+              2.95,
+              -10
             ],
             [
-              "w0+1.04",
+              "w3",
+              -0.12,
+              2.34,
+              10,
+              3.08,
+              8
+            ],
+            [
+              "w4",
               0,
-              2.95,
+              2.32,
+              0,
+              2.52,
+              3
+            ],
+            [
+              "w4+0.08",
+              0,
+              2.32,
+              6,
+              1.6,
+              14
+            ],
+            [
+              "w4+0.2",
+              0,
+              2.32,
               18,
               0.07,
               0
@@ -215,7 +265,7 @@
       "sfx": [
         [
           "thud",
-          "w0+1.04",
+          "w4+0.2",
           0.7
         ],
         [
@@ -228,9 +278,10 @@
         {
           "on": "principal",
           "size": "medium",
-          "height": "chest",
-          "az": 0,
-          "at": 0
+          "height": "ground",
+          "az": 55,
+          "at": 0,
+          "world_az": true
         },
         {
           "on": {
@@ -239,9 +290,9 @@
             "yaw": 0
           },
           "size": "medium",
-          "height": "high",
-          "az": 0,
-          "at": "w8",
+          "height": "ground",
+          "az": -55,
+          "at": "w5",
           "world_az": true
         }
       ]
@@ -266,8 +317,12 @@
           ],
           "scale": 0.65,
           "pecks": [
-            "w1",
-            "w4"
+            0.12,
+            0.42,
+            0.72,
+            1.02,
+            1.32,
+            1.58
           ]
         }
       ]
@@ -285,9 +340,37 @@
       "do": [
         {
           "who": "kid",
+          "do": "hold",
+          "item": "cookie",
+          "at": "w0",
+          "until": "w2"
+        },
+        {
+          "who": "kid",
+          "do": "face",
+          "face": "shock",
+          "at": "w2"
+        },
+        {
+          "who": "kid",
+          "do": "pose",
+          "at": "w2",
+          "pose": {
+            "torso.pitch": -10,
+            "head.nod": -14,
+            "larm.swing": 35,
+            "larm.raise": 30,
+            "larm.twist": 0,
+            "rarm.swing": 35,
+            "rarm.raise": 30,
+            "rarm.twist": 0
+          }
+        },
+        {
+          "who": "kid",
           "do": "face",
           "face": "confused",
-          "at": "w4"
+          "at": "w6"
         }
       ],
       "life": [
@@ -297,12 +380,67 @@
       "props": [
         {
           "prop": "cookie",
-          "name": "cookies",
+          "name": "cookie",
           "pos": [
-            0.5,
-            1.4,
+            0.75,
+            1.5,
             0.08
+          ],
+          "show": "w2",
+          "path": [
+            [
+              "w2",
+              1.35,
+              2.55,
+              0,
+              3.45,
+              0
+            ],
+            [
+              "w2+0.1",
+              1.3,
+              2.45,
+              15,
+              2.8,
+              -20
+            ],
+            [
+              "w4",
+              0.75,
+              1.5,
+              40,
+              0.08,
+              0
+            ],
+            [
+              "w5",
+              0.75,
+              1.5,
+              45,
+              0.08,
+              0
+            ]
           ]
+        }
+      ],
+      "shots": [
+        {
+          "on": "kid",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": 0
+        },
+        {
+          "on": [
+            "kid",
+            "prop:cookie"
+          ],
+          "size": "close",
+          "height": "ground",
+          "az": 12,
+          "at": "w2",
+          "kick": "w4"
         }
       ]
     },
@@ -460,9 +598,46 @@
       "do": [
         {
           "who": "narrator",
+          "do": "hold",
+          "item": "pizza_box",
+          "at": "w0",
+          "until": "w2"
+        },
+        {
+          "who": "narrator",
           "do": "face",
           "face": "sad",
           "at": "w2"
+        },
+        {
+          "who": "narrator",
+          "do": "pose",
+          "at": "w2",
+          "pose": {
+            "torso.pitch": 18,
+            "head.nod": 26,
+            "larm.swing": 10,
+            "larm.raise": 6,
+            "larm.twist": 0,
+            "rarm.swing": 25,
+            "rarm.raise": 6,
+            "rarm.twist": 0
+          }
+        },
+        {
+          "who": "narrator",
+          "do": "pose",
+          "at": "w5",
+          "pose": {
+            "torso.pitch": 30,
+            "head.nod": 34,
+            "larm.swing": 12,
+            "larm.raise": 8,
+            "larm.twist": 0,
+            "rarm.swing": 20,
+            "rarm.raise": 8,
+            "rarm.twist": 0
+          }
         }
       ],
       "life": [
@@ -474,29 +649,72 @@
           "prop": "pizza_box",
           "name": "pizza box",
           "pos": [
-            -1.4,
-            1,
-            1.8
+            -0.2,
+            2.7,
+            3.3
           ],
+          "show": "w2",
           "path": [
             [
+              "w2",
+              -0.2,
+              2.7,
               0,
-              -1.4,
-              1,
-              0,
-              1.8,
-              0
+              3.3,
+              -8
+            ],
+            [
+              "w2+0.10",
+              -0.6,
+              2.0,
+              25,
+              2.6,
+              -25
             ],
             [
               "w5",
-              -1.4,
-              1,
-              25,
+              -1.05,
+              1.1,
+              10,
+              0.35,
+              0
+            ],
+            [
+              "w5+0.18",
+              -1.05,
+              1.1,
+              10,
               0.3,
-              25
+              0
             ]
           ]
         }
+      ],
+      "shots": [
+        {
+          "on": "narrator",
+          "size": "medium",
+          "height": "ground",
+          "az": 10,
+          "at": 0
+        },
+        {
+          "on": [
+            "narrator",
+            "prop:pizza box"
+          ],
+          "size": "medium",
+          "height": "ground",
+          "az": -18,
+          "at": "w2"
+        }
+      ],
+      "sfx": [
+        [
+          "thud",
+          "w5+0.18",
+          0.55
+        ]
       ]
     },
     {
@@ -692,8 +910,8 @@
       "set": "cafeteria",
       "place": {
         "lunchlady": [
-          -1,
-          -2.8,
+          -6.3,
+          -7.5,
           0
         ],
         "milo": [
@@ -711,8 +929,55 @@
         },
         {
           "who": "lunchlady",
-          "do": "wave",
-          "at": "w2"
+          "do": "pose",
+          "at": "w1-0.1",
+          "pose": {
+            "torso.pitch": -10,
+            "torso.roll": -5,
+            "head.nod": -8,
+            "rarm.swing": 165,
+            "rarm.raise": -16,
+            "rarm.twist": 0,
+            "larm.swing": 20,
+            "larm.raise": 8,
+            "larm.twist": 0
+          }
+        },
+        {
+          "who": "lunchlady",
+          "do": "pose",
+          "at": "w3-0.1",
+          "pose": {
+            "torso.pitch": 8,
+            "torso.roll": 0,
+            "torso.twist": 0,
+            "head.nod": 18,
+            "rarm.swing": 102,
+            "rarm.raise": 0,
+            "rarm.twist": 0,
+            "larm.swing": 35,
+            "larm.raise": 10,
+            "larm.twist": 0
+          }
+        },
+        {
+          "who": "lunchlady",
+          "do": "pose",
+          "at": "w5-0.1",
+          "face": "joy",
+          "pose": {
+            "torso.pitch": 0,
+            "torso.roll": 0,
+            "torso.twist": 0,
+            "head.nod": -4,
+            "head.tilt": 6,
+            "rarm.swing": 98,
+            "rarm.raise": 0,
+            "rarm.twist": 0,
+            "larm.swing": 30,
+            "larm.raise": 8,
+            "larm.twist": 0
+          }
         },
         {
           "who": "milo",
@@ -729,8 +994,25 @@
         [
           "punch_light",
           "w3",
-          0.5
+          0.7
         ]
+      ],
+      "shots": [
+        {
+          "on": "lunchlady",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": 0
+        },
+        {
+          "on": "lunchlady",
+          "size": "medium",
+          "height": "chest",
+          "az": -15,
+          "at": "w3",
+          "kick": "w3"
+        }
       ]
     },
     {
@@ -996,14 +1278,14 @@
           "prop": "tray",
           "name": "giant tray",
           "pos": [
-            -4,
+            -6.0,
             -2.8,
             3.2
           ],
           "path": [
             [
               0,
-              -4,
+              -6.0,
               -2.8,
               0,
               3.2,
@@ -1018,7 +1300,7 @@
               0
             ]
           ],
-          "scale": 1.5
+          "scale": 2.3
         }
       ],
       "shots": [
@@ -1179,7 +1461,20 @@
           0
         ]
       },
-      "do": [],
+      "do": [
+        {
+          "who": "milo",
+          "do": "fall",
+          "at": "w0",
+          "direction": -1,
+          "face": "dizzy"
+        },
+        {
+          "who": "milo",
+          "do": "get_up",
+          "at": "w3"
+        }
+      ],
       "life": [
         0,
         0
@@ -1220,6 +1515,18 @@
             ]
           ]
         }
+      ],
+      "shots": [
+        {
+          "on": [
+            "milo",
+            "prop:tray"
+          ],
+          "size": "medium",
+          "height": "ground",
+          "az": 20,
+          "at": 0
+        }
       ]
     },
     {
@@ -1227,8 +1534,8 @@
       "set": "cafeteria",
       "place": {
         "lunchlady": [
-          -1,
-          -2.8,
+          -6.3,
+          -7.5,
           0
         ]
       },
@@ -1241,8 +1548,76 @@
         },
         {
           "who": "lunchlady",
-          "do": "wave",
-          "at": "w4"
+          "do": "pose",
+          "at": "w3-0.08",
+          "pose": {
+            "torso.pitch": -18,
+            "torso.roll": 10,
+            "torso.twist": -6,
+            "head.nod": -16,
+            "head.tilt": 10,
+            "larm.swing": 20,
+            "larm.raise": 25,
+            "larm.twist": 30,
+            "rarm.swing": 25,
+            "rarm.raise": 20,
+            "rarm.twist": 30
+          }
+        },
+        {
+          "who": "lunchlady",
+          "do": "pose",
+          "at": "w4-0.08",
+          "pose": {
+            "torso.pitch": -8,
+            "torso.roll": -4,
+            "torso.twist": 0,
+            "head.nod": -6,
+            "head.tilt": -4,
+            "rarm.swing": 168,
+            "rarm.raise": -14,
+            "rarm.twist": 0,
+            "larm.swing": 30,
+            "larm.raise": 8,
+            "larm.twist": 0
+          }
+        },
+        {
+          "who": "lunchlady",
+          "do": "pose",
+          "at": "w5-0.08",
+          "pose": {
+            "torso.pitch": 8,
+            "torso.roll": 0,
+            "torso.twist": 0,
+            "head.nod": 18,
+            "head.tilt": 0,
+            "rarm.swing": 102,
+            "rarm.raise": 0,
+            "rarm.twist": 0,
+            "larm.swing": 35,
+            "larm.raise": 10,
+            "larm.twist": 0
+          }
+        },
+        {
+          "who": "lunchlady",
+          "do": "pose",
+          "at": "w7-0.08",
+          "face": "joy",
+          "pose": {
+            "torso.pitch": 4,
+            "torso.roll": 0,
+            "torso.twist": 0,
+            "head.nod": 4,
+            "head.tilt": 4,
+            "rarm.swing": 98,
+            "rarm.raise": 0,
+            "rarm.twist": 0,
+            "larm.swing": 30,
+            "larm.raise": 8,
+            "larm.twist": 0
+          }
         }
       ],
       "life": [
@@ -1253,8 +1628,32 @@
         [
           "punch_light",
           "w5",
-          0.5
+          0.7
         ]
+      ],
+      "shots": [
+        {
+          "on": "lunchlady",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": 0
+        },
+        {
+          "on": "lunchlady",
+          "size": "close",
+          "height": "chest",
+          "az": 12,
+          "at": "w3"
+        },
+        {
+          "on": "lunchlady",
+          "size": "medium",
+          "height": "chest",
+          "az": -15,
+          "at": "w5",
+          "kick": "w5"
+        }
       ]
     },
     {
@@ -1328,7 +1727,49 @@
           "pos": [
             3,
             1,
-            7
+            7.0
+          ],
+          "path": [
+            [
+              "w3",
+              3,
+              1,
+              0,
+              7.0,
+              0
+            ],
+            [
+              "w3+0.17",
+              3,
+              1,
+              0,
+              7.55,
+              0
+            ],
+            [
+              "w3+0.34",
+              3,
+              1,
+              0,
+              8.6,
+              0
+            ],
+            [
+              "w3+0.52",
+              3,
+              1,
+              0,
+              8.6,
+              0
+            ],
+            [
+              "w3+1.0",
+              3,
+              1,
+              0,
+              7.5,
+              0
+            ]
           ]
         }
       ]
@@ -1423,6 +1864,12 @@
       "do": [
         {
           "who": "narrator",
+          "do": "face",
+          "face": "determined",
+          "at": "w0"
+        },
+        {
+          "who": "narrator",
           "do": "pose",
           "pose": {
             "torso.pitch": 96,
@@ -1434,14 +1881,13 @@
             "rarm.raise": 20,
             "rarm.twist": 0
           },
-          "face": "determined",
-          "at": "w1"
+          "at": "w0"
         },
         {
           "who": "narrator",
           "do": "slide",
           "dist": 1.0,
-          "at": "w1"
+          "at": "w0"
         }
       ],
       "life": [
@@ -1472,6 +1918,12 @@
       "do": [
         {
           "who": "narrator",
+          "do": "face",
+          "face": "determined",
+          "at": "w0"
+        },
+        {
+          "who": "narrator",
           "do": "pose",
           "pose": {
             "torso.pitch": 92,
@@ -1483,7 +1935,6 @@
             "rarm.raise": 35,
             "rarm.twist": 0
           },
-          "face": "determined",
           "at": "w0"
         },
         {
@@ -1513,7 +1964,7 @@
           "pos": [
             1.2,
             3.0,
-            0.08
+            0.55
           ],
           "path": [
             [
@@ -1553,14 +2004,22 @@
       ],
       "shots": [
         {
+          "on": "narrator",
+          "size": "close",
+          "height": "ground",
+          "az": 8,
+          "at": 0
+        },
+        {
           "on": [
             "narrator",
             "prop:tray"
           ],
           "size": "medium",
-          "height": "chest",
+          "height": "ground",
           "az": 8,
-          "at": 0
+          "at": "w2",
+          "kick": "w2"
         }
       ]
     },
@@ -1577,6 +2036,12 @@
       "do": [
         {
           "who": "narrator",
+          "do": "face",
+          "face": "determined",
+          "at": "w0"
+        },
+        {
+          "who": "narrator",
           "do": "pose",
           "pose": {
             "torso.pitch": 100,
@@ -1588,7 +2053,6 @@
             "rarm.raise": 20,
             "rarm.twist": 0
           },
-          "face": "determined",
           "at": "w0"
         },
         {
